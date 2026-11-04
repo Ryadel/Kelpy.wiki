@@ -73,6 +73,10 @@ environment variable: see [Command line](Command-line).
 suggests others for the computer's memory, and downloads them; a download goes on if you close the dialog. Cloud
 models, whose names end in `cloud`, run on ollama.com: their prompts leave your network.
 
+When Ollama is not installed on this computer, *Install Ollama* (or `kelpy provider`) shows the command Kelpy would
+run, Ollama's own installer on Linux and winget on Windows, and runs it once you confirm, with its output shown as it
+comes; Kelpy then waits for Ollama to answer. On macOS, download it from ollama.com.
+
 Set `OLLAMA_CONTEXT_LENGTH=64000` in Ollama's environment and restart Ollama. Its default context, 4,096 tokens on
 computers with less than 24 GiB of graphics memory, is too short for Kelpy: conversations have to be summarised
 every few messages.
