@@ -1,6 +1,51 @@
 # Installation and first run
 
-Kelpy is one executable: `kelpy` on Linux and macOS, `kelpy.exe` on Windows. There is no installer and no service.
+Kelpy is one executable: `kelpy` on Linux and macOS, `kelpy.exe` on Windows. There is no installer and no service:
+the install command only downloads the executable, which installs itself on its first run.
+
+## Install command
+
+On Linux (x86-64):
+
+```sh
+curl -fsSL https://kelpy.io/install.sh | sh
+```
+
+On Windows, in PowerShell (from `cmd.exe`, run `powershell -c "irm https://kelpy.io/install.ps1 | iex"`):
+
+```powershell
+irm https://kelpy.io/install.ps1 | iex
+```
+
+The script downloads the executable for your platform from the latest
+[GitHub release](https://github.com/Ryadel/Kelpy/releases) into a temporary folder, checks it against the release's
+`SHA256SUMS`, starts it, and deletes the folder when Kelpy stops. The [first run](#first-run) does the rest. Without
+a terminal, for example in cloud-init or CI, Kelpy is started with `--yes`.
+
+- **A given release**: set `KELPY_VERSION`, as in `curl -fsSL https://kelpy.io/install.sh | KELPY_VERSION=v0.1.0 sh`,
+  or run `$env:KELPY_VERSION = 'v0.1.0'` before the PowerShell command.
+- **Options for Kelpy** (Linux): after `sh -s --`, as in
+  `curl -fsSL https://kelpy.io/install.sh | sh -s -- --home /srv/kelpy`.
+- **Windows Server 2016**: Windows PowerShell 5.1 may not offer TLS 1.2, which GitHub requires, and the command
+  fails with "Could not create SSL/TLS secure channel". Run instead:
+
+  ```powershell
+  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://kelpy.io/install.ps1 | iex
+  ```
+
+## Download by hand
+
+Each release holds `kelpy-linux-x86_64`, `kelpy-windows-x86_64.exe`, `SHA256SUMS` and the two install scripts,
+`install.sh` and `install.ps1`, which the install command fetches. On Linux:
+
+```sh
+curl -fsSLo kelpy https://github.com/Ryadel/Kelpy/releases/latest/download/kelpy-linux-x86_64
+chmod +x kelpy
+./kelpy
+```
+
+On Windows, download `kelpy-windows-x86_64.exe` from the release and run it. To check a download, compare the output
+of `sha256sum kelpy` (Linux) or `Get-FileHash kelpy-windows-x86_64.exe` (PowerShell) with its line in `SHA256SUMS`.
 
 ## First run
 
@@ -21,7 +66,7 @@ PATH. No administrator rights are needed:
 - On removable media the PATH is left unchanged, because drive letters change between sessions.
 
 Kelpy records the home in your user profile, so later runs find it from any folder. It also offers to delete the
-file you started it from. Without a terminal to ask in, or with `--yes`, every default is taken.
+file you started it from, except when the install command started it. Without a terminal to ask in, or with `--yes`, every default is taken.
 
 A folder that already holds files of another program with Kelpy's folder names is refused. A folder with other
 files is accepted after a confirmation; Kelpy adds its own folders next to them.
@@ -43,18 +88,25 @@ To use a home without installing anything, for example a test home, run `kelpy -
 
 ## Opening the Web UI
 
-Every start prints the Web UI's address with a one-click sign-in link, and the access code:
+Every start prints the Web UI's address with a one-click sign-in link, the access code, the AI provider with
+whether answers can start, and the account Kelpy runs as:
 
 ```text
 Kelpy v0.1.0
 
 Agent runtime started.
-Web UI: http://127.0.0.1:54321/#code=K7QM-4ZP2
-Code:   K7QM-4ZP2  (to sign in from another browser)
-Home:   /root/Kelpy
+Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2
+Code:     K7QM-4ZP2  (to sign in from another browser)
+Home:     /root/Kelpy
+Provider: Ollama (qwen3.5:9b) - ready (no API key needed)
+Account:  root
 
 Press Ctrl+C to stop.
 ```
+
+Without administrator rights the account line says so, as in `jsmith (not root)` or `you (not elevated)`, followed
+by what fails and how to start Kelpy with them. A provider that cannot answer yet shows what is missing, as in
+`not signed in: sign in from the Web UI or run kelpy provider`.
 
 At the end of the first run on a desktop, Kelpy opens the link in your browser; later, run `kelpy open`. The code
 is new at every start, so a link from an earlier start no longer signs in. Kelpy listens on `127.0.0.1` only, and reuses the port of its last start when it is free.

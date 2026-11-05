@@ -74,7 +74,9 @@ approved, Kelpy:
 1. writes only if the file is still as shown, and otherwise writes nothing;
 2. saves the previous version in its `data/backups/` folder, readable by its own account only;
 3. writes the file, keeping its owner and permissions (on Linux it writes a copy beside it and renames it over the
-   file, so the file is never seen half written), then reads it back;
+   file, so the file is never seen half written), then reads it back. On Linux and macOS a new file that may hold
+   secrets is readable by Kelpy's account only (mode 600): the service that reads it is given access with a
+   command, such as `chown`;
 4. runs the check known for the kind of file, before and after the change: `nginx -t`, `apache2ctl configtest`,
    `sshd -t`, `visudo -c`, `php -l`, and JSON is parsed. If the change breaks the check, the previous version is put
    back at once and the model is told why. If the check already failed in the same way before, the change is kept
@@ -94,8 +96,10 @@ puts the state before back where it can (stopped again after a failed start, sta
 ### Packages
 
 Kelpy installs and removes packages with apt (Debian, Ubuntu). The card lists what apt would install or remove with
-them, from a simulation; package lists older than a day are refreshed first. Each package is checked afterwards. An
-installation that fails removes the packages it added. A removal always asks and cannot be undone by Kelpy. On other
+them, from a simulation; package lists older than a day are refreshed first. Just before installing, Kelpy asks apt
+again: if the installation would now remove a package the card did not show, nothing is installed. When the card
+shows no removal, apt is told to remove none (`--no-remove`). Each package is checked afterwards. An installation
+that fails removes the packages it added. A removal always asks and cannot be undone by Kelpy. On other
 systems Kelpy writes the commands instead.
 
 ### Databases and secrets
@@ -103,8 +107,10 @@ systems Kelpy writes the commands instead.
 Kelpy creates a MariaDB or MySQL database with a user of its own on `localhost`. The password is a secret Kelpy
 generates: 32 letters and digits, known only to Kelpy. The model names it, writes `{{secret:name}}` where it goes (a
 configuration file, the database user) and never sees its value; Kelpy puts the value in where it writes, and shows
-the placeholder in every card, output, log and report. Kelpy checks the new user by signing in with it, and drops
-what it created if that fails. An existing user keeps its password. Secrets last until Kelpy stops: they are never
+the placeholder in every card, output, log and report. A secret of one conversation found in another, for example
+in a log, shows as `[a secret of another conversation]`. Kelpy checks the new user by signing in with it. If a
+statement or that check fails, Kelpy looks at what exists and drops what it created: the statements commit one by
+one, so a database can exist without its user. An existing user keeps its password. Secrets last until Kelpy stops: they are never
 saved in its data.
 
 ## Plans
@@ -151,7 +157,7 @@ time, state, exit code and duration. Commands show as they ran; other actions sh
 Each entry's output opens on a click. The log is kept with the conversation in `data/kelpy.db`.
 
 - **Restore**, on a file change with a backup, puts the file back as it was before that change. A dialog shows the
-  diff first; the version replaced is backed up too. This is your own action: it does not depend on the
+  diff first, and the file is written only if it is still as shown; the version replaced is backed up too. This is your own action: it does not depend on the
   conversation's modes, shows in the log as *You*, and the model is told with your next message.
 - **Report** downloads the handover report of the conversation, in Markdown: what Kelpy installed, started, created
   and changed, the commands it wrote, what did not complete, the secrets it generated and where they were written
@@ -168,7 +174,8 @@ After each change it checked, Kelpy records what it left: a file's content, a se
 installed. It compares the server with these records when it starts, before answers (at most once a minute) and when
 you ask. A difference, such as a file edited by hand, shows in a bar above the conversation, with the diff for a
 file, and the model is told so it can explain it. Kelpy never reverts it by itself. *Accept* keeps what is there and
-expects it from now on; *Put back* writes Kelpy's version again, after a backup, as your own action. A new change by
+expects it from now on; *Put back* writes Kelpy's version again, after a backup, as your own action, only if the
+file is still as its dialog showed it. A new change by
 Kelpy replaces its record. Package updates are not differences: Kelpy records that a package is installed, not its
 version.
 
