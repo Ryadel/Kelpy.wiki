@@ -35,8 +35,8 @@ a terminal, for example in cloud-init or CI, Kelpy is started with `--yes`.
 
 ## Download by hand
 
-Each release holds `kelpy-linux-x86_64`, `kelpy-windows-x86_64.exe`, `SHA256SUMS` and the two install scripts,
-`install.sh` and `install.ps1`, which the install command fetches. On Linux:
+Each release holds `kelpy-linux-x86_64`, `kelpy-windows-x86_64.exe`, `SHA256SUMS` with its signature
+`SHA256SUMS.sig`, and the two install scripts, `install.sh` and `install.ps1`, which the install command fetches. On Linux:
 
 ```sh
 curl -fsSLo kelpy https://github.com/Ryadel/Kelpy/releases/latest/download/kelpy-linux-x86_64
@@ -46,6 +46,13 @@ chmod +x kelpy
 
 On Windows, download `kelpy-windows-x86_64.exe` from the release and run it. To check a download, compare the output
 of `sha256sum kelpy` (Linux) or `Get-FileHash kelpy-windows-x86_64.exe` (PowerShell) with its line in `SHA256SUMS`.
+
+To check that `SHA256SUMS` comes from Kelpy's releases, verify its signature with OpenSSL 3 and
+[`release-key.pem`](https://github.com/Ryadel/Kelpy/blob/main/scripts/release-key.pem):
+
+```sh
+openssl pkeyutl -verify -pubin -inkey release-key.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+```
 
 ## First run
 
@@ -92,7 +99,7 @@ Every start prints the Web UI's address with a one-click sign-in link, the acces
 whether answers can start, and the account Kelpy runs as:
 
 ```text
-Kelpy v0.1.0
+Kelpy v0.2.0
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2
@@ -123,6 +130,11 @@ ssh -N -L 54321:127.0.0.1:54321 root@203.0.113.10
 
 Run it in a terminal on your computer and keep it open; the Web UI link then works in your browser unchanged.
 Nothing new is exposed on the server.
+
+## Updates
+
+At start Kelpy checks for a new release and asks whether to install it; `kelpy update` does it on request. Updates
+are installed only with a valid signature. See [Command line](Command-line#kelpy-update).
 
 ## Stopping
 
