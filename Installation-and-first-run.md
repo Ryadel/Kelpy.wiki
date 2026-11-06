@@ -5,7 +5,7 @@ the install command only downloads the executable, which installs itself on its 
 
 ## Install command
 
-On Linux (x86-64):
+On Linux and macOS:
 
 ```sh
 curl -fsSL https://kelpy.io/install.sh | sh
@@ -24,7 +24,7 @@ a terminal, for example in cloud-init or CI, Kelpy is started with `--yes`.
 
 - **A given release**: set `KELPY_VERSION`, as in `curl -fsSL https://kelpy.io/install.sh | KELPY_VERSION=v0.1.0 sh`,
   or run `$env:KELPY_VERSION = 'v0.1.0'` before the PowerShell command.
-- **Options for Kelpy** (Linux): after `sh -s --`, as in
+- **Options for Kelpy** (Linux, macOS): after `sh -s --`, as in
   `curl -fsSL https://kelpy.io/install.sh | sh -s -- --home /srv/kelpy`.
 - **Windows Server 2016**: Windows PowerShell 5.1 may not offer TLS 1.2, which GitHub requires, and the command
   fails with "Could not create SSL/TLS secure channel". Run instead:
@@ -35,8 +35,19 @@ a terminal, for example in cloud-init or CI, Kelpy is started with `--yes`.
 
 ## Download by hand
 
-Each release holds `kelpy-linux-x86_64`, `kelpy-windows-x86_64.exe`, `SHA256SUMS` with its signature
-`SHA256SUMS.sig`, and the two install scripts, `install.sh` and `install.ps1`, which the install command fetches. On Linux:
+Each release holds one executable per platform, the two install scripts `install.sh` and `install.ps1`, which the
+install command fetches, `VERSION` with the release's version, and `SHA256SUMS` with its signature
+`SHA256SUMS.sig`:
+
+| Platform | File |
+|---|---|
+| Linux x86-64 | `kelpy-linux-x86_64` |
+| Linux ARM64 | `kelpy-linux-aarch64` |
+| macOS, Apple silicon | `kelpy-macos-aarch64` |
+| macOS, Intel | `kelpy-macos-x86_64` |
+| Windows x86-64 (also on ARM64) | `kelpy-windows-x86_64.exe` |
+
+The Linux executables are static and run on any distribution. On Linux:
 
 ```sh
 curl -fsSLo kelpy https://github.com/Ryadel/Kelpy/releases/latest/download/kelpy-linux-x86_64
@@ -44,8 +55,10 @@ chmod +x kelpy
 ./kelpy
 ```
 
-On Windows, download `kelpy-windows-x86_64.exe` from the release and run it. To check a download, compare the output
-of `sha256sum kelpy` (Linux) or `Get-FileHash kelpy-windows-x86_64.exe` (PowerShell) with its line in `SHA256SUMS`.
+On macOS, download with `curl` as above: a file downloaded with a browser is blocked by Gatekeeper, because the
+macOS executables are not signed by Apple yet. On Windows, download `kelpy-windows-x86_64.exe` from the release and
+run it. To check a download, compare the output of `sha256sum kelpy` (Linux), `shasum -a 256 kelpy` (macOS) or
+`Get-FileHash kelpy-windows-x86_64.exe` (PowerShell) with its line in `SHA256SUMS`.
 
 To check that `SHA256SUMS` comes from Kelpy's releases, verify its signature with OpenSSL 3 and
 [`release-key.pem`](https://github.com/Ryadel/Kelpy/blob/main/scripts/release-key.pem):
@@ -99,7 +112,7 @@ Every start prints the Web UI's address with a one-click sign-in link, the acces
 whether answers can start, and the account Kelpy runs as:
 
 ```text
-Kelpy v0.2.0
+Kelpy v0.3.0
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2

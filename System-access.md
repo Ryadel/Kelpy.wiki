@@ -78,7 +78,7 @@ approved, Kelpy:
    secrets is readable by Kelpy's account only (mode 600): the service that reads it is given access with a
    command, such as `chown`;
 4. runs the check known for the kind of file, before and after the change: `nginx -t`, `apache2ctl configtest`,
-   `sshd -t`, `visudo -c`, `php -l`, and JSON is parsed. If the change breaks the check, the previous version is put
+   `sshd -t`, `visudo -c`, `pfctl -nf` (macOS), `php -l`, and JSON is parsed. If the change breaks the check, the previous version is put
    back at once and the model is told why. If the check already failed in the same way before, the change is kept
    and the card says so.
 
