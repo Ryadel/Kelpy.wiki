@@ -17,7 +17,15 @@ Kelpy runs the Web UI with authenticated access and chats with the model you cho
 with streamed answers and conversations that survive a restart. With your approval it looks at the system and
 changes it: files, services, packages and databases through operations it shows first and checks afterwards,
 anything else with commands you approve. It keeps a memory of the server and tells you what was changed outside
-it. The terminal UI is planned.
+it. Files you upload are kept on the server for it to use, and passwords it writes are known to the model by name
+only, kept across restarts in an encrypted vault if you choose. In a terminal, a terminal UI shows the same
+conversations alongside the Web UI.
+
+<p><img src="images/web-conversation-dark.png" alt="The Web UI: a conversation about hardening SSH, with a plan waiting for approval and the conversations in the sidebar" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-conversation-light.png" alt="The Web UI: a conversation about hardening SSH, with a plan waiting for approval and the conversations in the sidebar, light theme" width="880"></p>
+</details>
 
 ## Pages
 
@@ -25,7 +33,10 @@ it. The terminal UI is planned.
   reaching the Web UI locally or through SSH.
 - [Connecting to AI](Connecting-to-AI): a ChatGPT plan, a free online service, an API key or a local model.
 - [System access](System-access): what Kelpy may look at and change, when it asks, the Command log and the memory.
+- [Files and secrets](Files-and-secrets): uploading files, secrets Kelpy uses by name, and the vault that keeps them.
+- [Terminal UI](Terminal-UI): the conversations in a terminal, inline over SSH, and its keys.
 - [Command line](Command-line): commands and options.
+- [Remote access](Remote-access): Kelpy's own SSH server, with each connection approved by you.
 - [Security and data](Security-and-data): what Kelpy stores, where, and who can reach it.
 - [Troubleshooting](Troubleshooting): messages you may see, and what to do.
 

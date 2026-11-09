@@ -33,10 +33,17 @@ packages.
 
 ## Actions
 
+<p><img src="images/web-action-dark.png" alt="A file change waiting for approval: the diff of an nginx site, its reason and how Kelpy checks it" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-action-light.png" alt="A file change waiting for approval: the diff of an nginx site, its reason and how Kelpy checks it, light theme" width="880"></p>
+</details>
+
 Each time Kelpy looks or changes something, the action shows in the answer, where the model asked for it: the exact
 command, or what is read or changed, and the reason the model gave. With Ask it waits for *Approve* or *Deny*;
-*Switch to Plan* and *Switch to Auto* change the mode of the conversation and approve the action. Any open page of
-the conversation can decide. An action not decided within 30 minutes counts as denied, and the answer goes on.
+*Switch to Plan* (from Ask) and *Switch to Auto* (from Ask or Plan) change the mode of the conversation and approve
+the action; a command Kelpy writes and a change that always asks offer neither. Any open page of the conversation can
+decide. An action not decided within 30 minutes counts as denied, and the answer goes on.
 Setting System access to None denies the actions waiting at once; an approval that arrives after it runs nothing.
 While an action runs, its card shows the time it has taken, what a change is doing, and *Stop*, which ends that
 action only: the model is told, and the answer goes on. *Stop* beside the message box ends the whole answer.
@@ -102,6 +109,19 @@ shows no removal, apt is told to remove none (`--no-remove`). Each package is ch
 that fails removes the packages it added. A removal always asks and cannot be undone by Kelpy. On other
 systems Kelpy writes the commands instead.
 
+### Windows features and IIS sites
+
+On Windows Server, Kelpy installs Windows features with `Install-WindowsFeature`, with their management tools, such as
+`Web-Server` for IIS. The card lists the features, marking those already installed; each is checked afterwards. A
+restart Windows asks for is reported, never made.
+
+Kelpy creates an IIS site with an HTTP binding: its folder if missing, an application pool of the site's name (no .NET
+CLR, integrated pipeline), the site, started. It first checks that IIS is installed and that no site, application
+pool or binding already takes the name, the port and the host name; a site already there as asked runs nothing.
+Afterwards it checks that IIS answers on the binding. If a step fails, it removes what it created, in reverse order.
+HTTPS bindings, certificates and other settings are made with commands. Both need Kelpy started as administrator;
+on Windows 10 and 11, features are turned on with commands.
+
 ### Databases and secrets
 
 Kelpy creates a MariaDB or MySQL database with a user of its own on `localhost`. The password is a secret Kelpy
@@ -110,8 +130,9 @@ configuration file, the database user) and never sees its value; Kelpy puts the 
 the placeholder in every card, output, log and report. A secret of one conversation found in another, for example
 in a log, shows as `[a secret of another conversation]`. Kelpy checks the new user by signing in with it. If a
 statement or that check fails, Kelpy looks at what exists and drops what it created: the statements commit one by
-one, so a database can exist without its user. An existing user keeps its password. Secrets last until Kelpy stops: they are never
-saved in its data.
+one, so a database can exist without its user. An existing user keeps its password. Secrets last until Kelpy stops, unless you keep
+them in the vault, encrypted; the secrets you add yourself are used the same way. See
+[Files and secrets](Files-and-secrets).
 
 ## Plans
 
@@ -152,6 +173,12 @@ up to 500 entries, and counts the others up to 10,000.
 
 ## Command log
 
+<p><img src="images/web-command-log-dark.png" alt="The Command log of a conversation: commands with their exit codes, reads, and a file change with its backup and Restore" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-command-log-light.png" alt="The Command log of a conversation: commands with their exit codes, reads, and a file change with its backup and Restore, light theme" width="880"></p>
+</details>
+
 The terminal button in the top bar opens the Command log beside the conversation: every action in order, with its
 time, state, exit code and duration. Commands show as they ran; other actions show as a line in another colour.
 Each entry's output opens on a click. The log is kept with the conversation in `data/kelpy.db`.
@@ -161,14 +188,14 @@ Each entry's output opens on a click. The log is kept with the conversation in `
   conversation's modes, shows in the log as *You*, and the model is told with your next message.
 - **Report** downloads the handover report of the conversation, in Markdown: what Kelpy installed, started, created
   and changed, the commands it wrote, what did not complete, the secrets it generated and where they were written
-  (never their values), the plans and their steps done, what was changed outside Kelpy, and the ports listening now.
+  (never their values), the plans and their steps done, the unexpected changes, and the ports listening now.
 - **Export** downloads the operations that succeeded, in order, with their arguments and checks, as JSON. Secrets
   appear as their placeholders. An export describes what was done; it is not a script known to work elsewhere.
 
 The model reads at most about 16 KiB of each output, its beginning and its end; the Command log keeps up to
 256 KiB.
 
-## Changed outside Kelpy
+## Unexpected changes
 
 After each change it checked, Kelpy records what it left: a file's content, a service's state, whether a package is
 installed. It compares the server with these records when it starts, before answers (at most once a minute) and when

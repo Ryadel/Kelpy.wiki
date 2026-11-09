@@ -56,7 +56,7 @@ chmod +x kelpy
 ```
 
 On macOS, download with `curl` as above: a file downloaded with a browser is blocked by Gatekeeper, because the
-macOS executables are not signed by Apple yet. On Windows, download `kelpy-windows-x86_64.exe` from the release and
+macOS executables are not signed by Apple. On Windows, download `kelpy-windows-x86_64.exe` from the release and
 run it. To check a download, compare the output of `sha256sum kelpy` (Linux), `shasum -a 256 kelpy` (macOS) or
 `Get-FileHash kelpy-windows-x86_64.exe` (PowerShell) with its line in `SHA256SUMS`.
 
@@ -108,11 +108,12 @@ To use a home without installing anything, for example a test home, run `kelpy -
 
 ## Opening the Web UI
 
-Every start prints the Web UI's address with a one-click sign-in link, the access code, the AI provider with
-whether answers can start, and the account Kelpy runs as:
+Every start shows the Web UI's address with a one-click sign-in link, the access code, the AI provider with
+whether answers can start, and the account Kelpy runs as. In an interactive terminal they are at the top of the
+[terminal UI](Terminal-UI); without one, such as from cron, Kelpy prints them:
 
 ```text
-Kelpy v0.3.0
+Kelpy v0.4.0
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2
@@ -124,7 +125,8 @@ Account:  root
 Press Ctrl+C to stop.
 ```
 
-Without administrator rights the account line says so, as in `jsmith (not root)` or `you (not elevated)`, followed
+With a vault (see [Files and secrets](Files-and-secrets#the-vault)), a `Vault:` line says whether it is locked or
+was unlocked with the SSH key of the session. Without administrator rights the account line says so, as in `jsmith (not root)` or `you (not elevated)`, followed
 by what fails and how to start Kelpy with them. A provider that cannot answer yet shows what is missing, as in
 `not signed in: sign in from the Web UI or run kelpy provider`.
 

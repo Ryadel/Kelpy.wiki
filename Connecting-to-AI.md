@@ -16,6 +16,12 @@ terminal stays in memory until Kelpy stops, and the Web UI asks for it again at 
 After the service, choose the model. Kelpy asks the service for its list: the recommended models come first, then
 the others; you can also type a model's name.
 
+<p><img src="images/web-provider-dark.png" alt="The provider dialog: a ChatGPT plan, a free online service, an API key or a local model" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-provider-light.png" alt="The provider dialog: a ChatGPT plan, a free online service, an API key or a local model, light theme" width="880"></p>
+</details>
+
 ## ChatGPT plan
 
 Answers are paid by your ChatGPT plan, as Codex usage within its limits. There are two ways to sign in:

@@ -2,7 +2,8 @@
 
 ## Who can reach Kelpy
 
-Kelpy listens on `127.0.0.1` only: from another computer it is reached through an SSH tunnel, never directly. It
+Kelpy listens on `127.0.0.1` only: from another computer it is reached through an SSH tunnel, or through its own SSH
+server when started with `--ssh`, where each connection waits for your approval (see [Remote access](Remote-access)). It
 rejects requests whose `Host` is not its own loopback address, which protects against DNS rebinding, and
 state-changing requests from other web pages. The Web UI cannot be embedded in other pages.
 
@@ -46,23 +47,27 @@ Everything is in the Kelpy home:
 | `data/chatgpt.toml` | the ChatGPT agent registration: this installation's id, the app's id and its account; no secrets |
 | `data/chatgpt-session.toml` | only with *Save the sign-in on this computer*: what renews the ChatGPT session, never an access token |
 | `data/last-port` | the port of the last start |
+| `data/ssh_host_ed25519_key` | only after a start with `--ssh`: the SSH server's host key |
+| `logs/remote.log` | every remote connection, its decision and its end |
+| `data/vault.json` | only once you create a vault: the secrets kept in it, encrypted (see [Files and secrets](Files-and-secrets#the-vault)) |
 | `memory/` | what Kelpy knows about this server, as Markdown |
-| `workspace/` | the default folder for the agent's work |
+| `workspace/` | the default folder for the agent's work; `workspace/files/` holds the files you upload, readable by the user who started Kelpy only |
 
 `data/` is readable only by the user who started Kelpy. API keys entered in the Web UI or the terminal are kept in
-memory only, until Kelpy stops.
+memory only, until Kelpy stops. So are secrets, unless kept in the vault, which is encrypted and opens only with its
+passphrase or SSH key.
 
 ## What leaves the computer
 
 Kelpy connects only to the AI service you chose, and for a ChatGPT plan to OpenAI's sign-in service. Your
 messages, the conversation so far and `memory/MEMORY.md` are sent to that service with every message; in a long
 conversation, a summary of the older messages, written by the same service, takes their place. With System access
-Read-only, what Kelpy reads on the system goes too: command output as it is, as Kelpy does not yet remove secrets
-from it, and the files it reads, never those that may hold secrets (see [System access](System-access)). With a
+Read-only, what Kelpy reads on the system goes too: command output as it is, Kelpy masking only the secrets it
+knows, and the files it reads, never those that may hold secrets (see [System access](System-access)). With a
 local model all of it stays on your network, except with Ollama's cloud models.
 
 ## When Kelpy stops
 
 New work is refused at once, answers being written are stopped and saved as interrupted, and open connections get
-at most 10 seconds to close. Browser sessions and API keys end. A ChatGPT session is revoked at OpenAI, unless you
+at most 10 seconds to close. Browser sessions and API keys end, secrets not kept in the vault are forgotten, and the vault is locked. A ChatGPT session is revoked at OpenAI, unless you
 saved the sign-in on this computer. Nothing of Kelpy keeps running.

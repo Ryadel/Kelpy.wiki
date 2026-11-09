@@ -4,7 +4,8 @@
 
 | Command | Purpose |
 |---|---|
-| `kelpy` | Start Kelpy in the foreground, with the Web UI. The first run installs it: see [Installation and first run](Installation-and-first-run) |
+| `kelpy` | Start Kelpy in the foreground, with the Web UI and, in a terminal, the terminal UI. The first run installs it: see [Installation and first run](Installation-and-first-run) |
+| `kelpy tui` | Open the terminal UI of the Kelpy running for this home, or start Kelpy with it: see [Terminal UI](Terminal-UI) |
 | `kelpy status` | Show whether Kelpy is running, with its PID, port, address and access code |
 | `kelpy open` | Open the Web UI in the browser, already signed in |
 | `kelpy stop` | Stop the Kelpy running for this home, for example from another terminal |
@@ -13,14 +14,18 @@
 | `kelpy update` | Install the latest version of Kelpy: see below |
 | `kelpy --version` | Show the version |
 
-`kelpy tui`, `kelpy config` and `kelpy chat` are planned and not available yet.
-
 ## Options
 
 | Option | Effect |
 |---|---|
 | `--home <PATH>` | Use this folder as the Kelpy home, creating it if needed; nothing is installed. Also `KELPY_HOME` |
 | `--yes`, `-y` | Accept every first-run default without asking |
+| `--no-browser` | Do not open the Web UI in the browser; in a terminal, the terminal UI only |
+| `--inline` | Draw the terminal UI inline: the conversation in the terminal's own history, only a footer redrawn. The default over SSH |
+| `--fullscreen` | Draw the terminal UI on the whole screen, also over SSH |
+| `--theme <dark\|light>` | The terminal's background, for the terminal UI's colours, where the terminal does not tell it |
+| `--ssh [PORT]` | Also start Kelpy's own SSH server, each connection approved by you: see [Remote access](Remote-access). Without another limit, Kelpy stops after 1h without activity |
+| `--allow-key <FINGERPRINT>` | With `--ssh`, let the key with this fingerprint connect without asking |
 | `--shutdown-after <DURATION>` | Stop after this time, such as `30m`, `2h` or `1h30m` |
 | `--shutdown-idle <DURATION>` | Stop after this long without activity; work in progress always counts as activity |
 
@@ -29,6 +34,13 @@ To keep Kelpy available on a schedule, start it from cron or Task Scheduler with
 ```sh
 kelpy --home /root/Kelpy --shutdown-idle 30m
 ```
+
+## Terminal UI
+
+In an interactive terminal, `kelpy` shows the terminal UI; `kelpy tui` opens the terminal UI of the Kelpy already
+running for this home, or starts Kelpy with it. Over SSH it draws inline, the conversation in the terminal's own
+history (`--inline`, `--fullscreen`); `--theme` sets its colours where the terminal does not tell its background. See
+[Terminal UI](Terminal-UI) for its screens and keys.
 
 ## kelpy provider
 
