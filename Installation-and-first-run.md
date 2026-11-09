@@ -11,10 +11,10 @@ On Linux and macOS:
 curl -fsSL https://kelpy.io/install.sh | sh
 ```
 
-On Windows, in PowerShell (from `cmd.exe`, run `powershell -c "irm https://kelpy.io/install.ps1 | iex"`):
+On Windows, in the Command Prompt or PowerShell:
 
-```powershell
-irm https://kelpy.io/install.ps1 | iex
+```bat
+powershell -c "irm https://kelpy.io/install.ps1 | iex"
 ```
 
 The script downloads the executable for your platform from the latest
@@ -23,14 +23,15 @@ The script downloads the executable for your platform from the latest
 a terminal, for example in cloud-init or CI, Kelpy is started with `--yes`.
 
 - **A given release**: set `KELPY_VERSION`, as in `curl -fsSL https://kelpy.io/install.sh | KELPY_VERSION=v0.1.0 sh`,
-  or run `$env:KELPY_VERSION = 'v0.1.0'` before the PowerShell command.
+  or set it before the Windows command: `set KELPY_VERSION=v0.1.0` in the Command Prompt,
+  `$env:KELPY_VERSION = 'v0.1.0'` in PowerShell.
 - **Options for Kelpy** (Linux, macOS): after `sh -s --`, as in
   `curl -fsSL https://kelpy.io/install.sh | sh -s -- --home /srv/kelpy`.
 - **Windows Server 2016**: Windows PowerShell 5.1 may not offer TLS 1.2, which GitHub requires, and the command
   fails with "Could not create SSL/TLS secure channel". Run instead:
 
-  ```powershell
-  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://kelpy.io/install.ps1 | iex
+  ```bat
+  powershell -c "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://kelpy.io/install.ps1 | iex"
   ```
 
 ## Download by hand

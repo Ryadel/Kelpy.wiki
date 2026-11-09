@@ -9,8 +9,8 @@
 
 Kelpy is an AI assistant for system administrators, shipped as a single executable. Copy it onto a server, run it,
 do the work with it, then stop it: nothing of Kelpy keeps running. To download and start it, run
-`curl -fsSL https://kelpy.io/install.sh | sh` on Linux and macOS or `irm https://kelpy.io/install.ps1 | iex` in
-PowerShell. The runtime, the local server and the Web UI are in one file, with no Node.js, Python, Docker or external
+`curl -fsSL https://kelpy.io/install.sh | sh` on Linux and macOS or `powershell -c "irm https://kelpy.io/install.ps1 | iex"` on
+Windows. The runtime, the local server and the Web UI are in one file, with no Node.js, Python, Docker or external
 database.
 
 Kelpy runs the Web UI with authenticated access and chats with the model you choose,
