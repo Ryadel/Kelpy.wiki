@@ -24,8 +24,9 @@ link Kelpy printed last, or run `kelpy status` to see it.
 program uses the port Kelpy had last time, so Kelpy took another one. Links and SSH tunnels to the old port no
 longer reach it.
 
-**"Kelpy is already running"**. One Kelpy runs per home; it prints the address of the one running. Run
-`kelpy open` to use it, or `kelpy stop` to stop it.
+**"Kelpy is already running"**. One Kelpy runs per home. Kelpy says where the one running is (the Web UI's link),
+since when, its process and version, and its home, then asks what to do: open the terminal UI, open the Web UI, stop
+it, or leave it running. Without a terminal, as in a script, it prints the same and `kelpy stop`, which stops it.
 
 ## AI services
 

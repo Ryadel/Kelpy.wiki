@@ -159,7 +159,8 @@ mode. With Read-only, Kelpy is told to write only commands that change nothing, 
 command before approving it. Secrets are never put into a command.
 
 Each command starts in a new shell in its folder, so a `cd` does not carry over to the next one. A command runs as
-the account that started Kelpy, so what needs administrator rights fails unless Kelpy was started elevated. Nothing
+the account that started Kelpy, so what needs administrator rights fails unless Kelpy runs elevated (see *Restart as
+administrator*). Nothing
 can be typed into it, so Kelpy uses options that do not ask. It has no time limit: a backup or an installation takes
 as long as it takes, and *Stop* on its card ends it. The programs a command starts end with it, when it ends or is
 stopped; a program meant to keep running is started as a service. The command's output is kept up to 256 KiB, like
@@ -170,6 +171,24 @@ Kelpy's own file reading refuses files that may hold secrets: private keys and c
 and its own `data/` folder. A link to such a file is refused too. A command Kelpy writes is told not to read them,
 but only your approval stops it. Only regular files are read, never folders, named pipes or devices. A folder shows
 up to 500 entries, and counts the others up to 10,000.
+
+## Restart as administrator
+
+When an action fails because Kelpy's account lacks administrator rights, the Web UI offers *Restart as
+administrator* under it; the System access menu offers it at any time. On Windows, Windows asks for consent in its
+own prompt, which may open behind the browser; refused or cancelled, Kelpy goes on as it was. Allowed, Kelpy stops
+as it always does (an answer being written is kept as interrupted) and starts again with administrator rights,
+without a window, at the same address. The page reloads by itself after a few seconds, still signed in: the access
+code, the API keys entered, the ChatGPT sign-in, the secrets and an unlocked vault are as before. They pass from the
+old Kelpy to the new one directly, never through a file. A terminal UI that was open closes; `kelpy tui` opens it
+again, and `kelpy stop` stops Kelpy.
+
+On Linux and macOS, `sudo` asks for the password in the terminal Kelpy runs in, and the password goes to `sudo`
+only. Without a terminal, stop Kelpy and start it with `sudo kelpy`.
+
+The restarted Kelpy answers the same page and the same terminal clients as before: any program running as your
+account can reach it, as it could reach Kelpy before, now with administrator rights. Stop it, or start Kelpy again
+without them, once the work that needed them is done.
 
 ## Command log
 

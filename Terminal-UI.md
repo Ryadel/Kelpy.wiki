@@ -20,6 +20,10 @@ The start screen shows Kelpy's mark beside its name, the version, the server, th
 what else to know (the code, the home, the account, the vault, over SSH the tunnel command) and the three most recent
 conversations. Press 1, 2 or 3 to continue one, Ctrl+R to list them all, or write a message to start a new one.
 
+The Web UI's link is a real link in Windows Terminal and most terminals: Ctrl+click opens it (Cmd+click on macOS).
+Ctrl+O opens the Web UI in the browser, signed in, from any screen, and in the classic Command Prompt too, which has
+no links. Over SSH neither is offered: the browser would be the server's; use the tunnel command shown instead.
+
 ## A conversation
 
 <p><img src="images/tui-conversation-dark.png" alt="A conversation with a plan waiting for approval, and the side panel with the context used, the model and the modes" width="880"></p>
@@ -81,8 +85,10 @@ mark.
 |---|---|
 | Enter | Send the message; the first message of a new conversation creates it |
 | Shift+Enter, Alt+Enter | Start a new line in the message (Shift+Enter where the terminal tells it from Enter) |
+| Up, Down | Bring back the messages sent in the open conversation; Down goes forward again to what you were writing |
 | 1, 2, 3 | On the start screen, open that recent conversation |
 | Ctrl+R | List the conversations: Enter opens one, `n` starts a new one, Esc goes back |
+| Ctrl+O | Open the Web UI in the browser, signed in (not over SSH) |
 | Esc | Stop the answer being written; close the panel or the list |
 | Ctrl+Y, Ctrl+N | Approve or deny the action waiting for a decision |
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
