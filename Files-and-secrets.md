@@ -10,13 +10,35 @@
 
 *Files*, in the top bar, uploads files to the server for Kelpy to use, such as a configuration, a database dump or a
 certificate, and lists them with Download and Delete. The paperclip in the message box does the same and writes each
-file's path in the message, in backticks; a file dropped on the message box is uploaded the same way.
+file's path in the message, in backticks; a file dropped on the message box is uploaded the same way. Images go with
+the message instead: see [Images and screenshots](#images-and-screenshots).
 
 Uploads go to `workspace/files/` in the Kelpy home, a folder only Kelpy's account can open, at most 2 GiB each. A name
 already taken gets a number: a second `site.conf` becomes `site (2).conf`. A file is listed only once it is complete;
 an upload cut short leaves nothing. The model reads text files where they are, and copies a file where a service needs
 it. A file marked *Binary*, such as an archive, cannot be read by the model; commands can still use it. Files that may
 hold secrets, such as private keys, are never shown to the model either.
+
+### Images and screenshots
+
+A screenshot pasted in the message box (Ctrl+V), or an image attached with the paperclip or dropped on the box, goes
+with the message: PNG, JPEG, GIF or WebP, up to 8 a message. It is uploaded to Files like any file, a pasted one
+named after the moment, as `screenshot-2026-11-12-153012.png`, and shows above the message, with an x to take it
+off. The message is sent once its files are uploaded. An upload that ends after you open another conversation stays
+in Files, out of that conversation's message.
+
+- **The model sees it** when it can: ChatGPT's, OpenAI's and Anthropic's models, Ollama models with vision, and
+  OpenAI-compatible services that take images. Kelpy scales down an image larger than 1568 pixels on its longest
+  side. A service that refuses images gets the message's text alone.
+- **Kelpy reads its text** by OCR: on Windows with the text recognition built into Windows, offline, in the
+  languages of your account; on Linux and macOS with [Tesseract](https://github.com/tesseract-ocr/tesseract), when
+  installed (`apt install tesseract-ocr`, `brew install tesseract`). The text read shows under the image, and a
+  model that cannot see images reads it in its place, as does a model that sees images for an image too large to
+  show it. Stop works while the images are read: the message is not sent and goes back in the box.
+
+The conversation keeps the message's text, with each image's name and the text read from it, not the image itself.
+Kelpy keeps the images for the model while it runs, the most recent first; after a restart, the model reads the
+text alone. The file stays in Files until you delete it.
 
 ## Secrets
 

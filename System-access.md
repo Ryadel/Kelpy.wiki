@@ -12,7 +12,7 @@ Read-only and Ask.
 |---|---|
 | None | only answers, and gives you the commands to run |
 | Read-only | may look at the system; it changes nothing |
-| Full | may also change the system: files, services, packages and databases through its own operations, anything else with commands you approve one by one |
+| Full | may also change the system: files, services, packages and databases through its own operations, anything else with commands you approve one by one, or that run by themselves in Auto (below) |
 
 What Kelpy reads is sent to the AI service with the conversation. Some free services may use it for training: see
 [Connecting to AI](Connecting-to-AI).
@@ -23,10 +23,17 @@ What Kelpy reads is sent to the AI service with the conversation. Some free serv
 |---|---|
 | Ask | every action, looking included |
 | Plan | the plan of the changes, once; a change outside the plan asks on its own; looks do not ask |
-| Auto | the commands Kelpy writes, and the changes on the floor (below); looks and the other changes do not ask |
+| Auto | the changes on the floor (below), and the commands Kelpy writes that look risky, or all of them with System access Read-only; looks and the other changes do not ask |
 
-The mode cannot be chosen with System access None. A command Kelpy writes always asks outside a plan: Kelpy cannot
-tell what it does. Some changes always ask outside a plan, in every mode, because a mistake could lock you out, keep
+The mode cannot be chosen with System access None. A command Kelpy writes asks outside a plan, since Kelpy cannot
+tell what it does, except in Auto with System access Full. There it runs without asking, unless it looks like it
+deletes files or databases, formats or overwrites a disk, restarts or shuts down the computer, removes packages or
+Windows features, runs code it downloads or decodes, or changes the firewall, the network, SSH, the sudo or login
+rules, the accounts or the boot: then its card says why, and it waits for you. Kelpy recognizes these by the text of
+the command, which is no guarantee: a command can do the same in ways Kelpy does not recognize. Choose Auto with Full
+when you trust the model with the server.
+
+Some changes always ask outside a plan, in every mode, because a mistake could lock you out, keep
 the system from starting or lose data: files of the SSH, sudo, login, firewall, network or boot configuration (on
 Windows, the system folder); stopping, restarting or disabling SSH, remote management or the network; removing
 packages.
@@ -42,7 +49,8 @@ packages.
 Each time Kelpy looks or changes something, the action shows in the answer, where the model asked for it: the exact
 command, or what is read or changed, and the reason the model gave. With Ask it waits for *Approve* or *Deny*;
 *Switch to Plan* (from Ask) and *Switch to Auto* (from Ask or Plan) change the mode of the conversation and approve
-the action; a command Kelpy writes and a change that always asks offer neither. Any open page of the conversation can
+the action; a change that always asks offers neither, and a command Kelpy writes offers only *Switch to Auto*, with
+System access Full, when it would not ask in Auto. Any open page of the conversation can
 decide. An action not decided within 30 minutes counts as denied, and the answer goes on.
 Setting System access to None denies the actions waiting at once; an approval that arrives after it runs nothing.
 While an action runs, its card shows the time it has taken, what a change is doing, and *Stop*, which ends that
@@ -233,3 +241,6 @@ why, decisions, things to know next time), one dated line at a time; each note s
 is Kelpy's own page, written from its records: what it changed and what was changed outside it. Write your own notes
 on other pages: an edit of `server.md` shows as a change made outside Kelpy. A page that other accounts could change
 is neither read nor written, as Kelpy runs with administrator rights. Secrets never go into the memory.
+
+The memory can be shared by the administrators of the server, each with a Kelpy of their own: see
+[Shared memory](Installation-and-first-run#shared-memory). Then `server.md` says whose Kelpy made each change.

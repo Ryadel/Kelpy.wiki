@@ -73,7 +73,7 @@ openssl pkeyutl -verify -pubin -inkey release-key.pem -rawin -in SHA256SUMS -sig
 Run the executable. The first run asks where Kelpy should live:
 
 ```text
-Where should Kelpy live? It keeps its data, memory and workspace there.
+Where should Kelpy live? It keeps your settings, sign-ins, conversations and workspace there; only you can open them.
   1) /root/Kelpy   (recommended)
   2) This folder: /root/downloads
   3) Another folder...
@@ -92,6 +92,21 @@ file you started it from, except when the install command started it. Without a 
 A folder that already holds files of another program with Kelpy's folder names is refused. A folder with other
 files is accepted after a confirmation; Kelpy adds its own folders next to them.
 
+Then it asks which memory of the server to use:
+
+```text
+Kelpy's memory of this server, its notes and what it changed:
+  1) Private: only for you, in C:\Users\jsmith\Kelpy\memory
+  2) Shared: with the other administrators of this computer, in C:\ProgramData\Kelpy
+Shared is available to administrators only, for security reasons.
+You can change it any time in the Memory menu, under the message box of the Web UI.
+Choice [2]:
+```
+
+Run as administrator, Kelpy proposes *Shared*. Run without those rights, *Shared* is greyed, marked *not available*,
+and Kelpy uses the private memory; it can be switched later from the Memory menu, which restarts Kelpy as
+administrator. Without a terminal, or with `--yes`, the memory is private. See [Shared memory](#shared-memory).
+
 ## The Kelpy home
 
 ```text
@@ -103,6 +118,53 @@ Kelpy/
   workspace/      default folder for the agent's work
   logs/
 ```
+
+## Shared memory
+
+Several administrators of the same server can share Kelpy's memory of it, each with a Kelpy of their own: their own
+home, AI provider, sign-ins and conversations, and their own Kelpy running at the same time as the others'. What
+they share is what Kelpy knows about the server: the memory's pages, and the records `server.md` is written from
+(what Kelpy changed and expects to find, and what was changed outside it). Each change, and each note on the
+memory's pages (`- 2026-11-12, by alice: …`), says whose Kelpy made it, so that Kelpy can tell each administrator
+who did what.
+
+```text
+Kelpy/                %ProgramData%\Kelpy on Windows, /var/lib/kelpy on Linux and macOS
+  kelpy-server.txt
+  memory/             the pages, MEMORY.md and server.md
+  server.db           the records
+```
+
+Only administrators can open this folder: on Windows it belongs to Administrators, and only SYSTEM and
+Administrators can open it; elsewhere it belongs to root, mode 0700. Kelpy checks this every time it opens the
+folder, and refuses one that another account could have made or changed. So the shared memory is used only while
+Kelpy runs as administrator.
+
+The **Memory** menu, under the message box next to System access and Approval mode, shows which memory Kelpy uses
+and changes it: *Private*, only for you, or *Shared*. It applies to every conversation. Changing it restarts Kelpy
+in a few seconds, at the same address, with your conversations and sign-ins, and the page reloads by itself; answers
+being written are stopped. The notes stay in the memory they were written in: they are not copied to the other one.
+Choosing *Shared* while Kelpy is not administrator restarts it as administrator, once Windows asks you to confirm;
+on Linux and macOS, start Kelpy with `sudo kelpy`.
+
+With the shared memory chosen, Kelpy started without administrator rights says so. On Windows, in a terminal, it
+offers to start again as administrator in a new window; otherwise, or if you decline, it uses your private memory
+meanwhile, and the Memory menu says why. *Use Private from now on*, in the menu, keeps the private memory for the
+next starts too, without a restart.
+
+The choice is recorded in the home's `config.toml`:
+
+```toml
+[memory]
+use = "shared"                 # or "private"
+shared = 'C:\ProgramData\Kelpy'
+```
+
+The shared folder must be outside every administrator's home, and no home may be inside it: Kelpy refuses one that
+overlaps its home. `kelpy cleanup` removes your home only; the shared memory stays for the other administrators.
+
+To share a team API key too, set the provider's environment variable for every user (a system environment variable
+on Windows): each administrator's Kelpy reads it. A ChatGPT sign-in always stays personal.
 
 To use a home without installing anything, for example a test home, run `kelpy --home <PATH>` or set
 `KELPY_HOME`. To remove Kelpy, run `kelpy cleanup`: see [Command line](Command-line).

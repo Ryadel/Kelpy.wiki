@@ -50,7 +50,7 @@ Everything is in the Kelpy home:
 | `data/ssh_host_ed25519_key` | only after a start with `--ssh`: the SSH server's host key |
 | `logs/remote.log` | every remote connection, its decision and its end |
 | `data/vault.json` | only once you create a vault: the secrets kept in it, encrypted (see [Files and secrets](Files-and-secrets#the-vault)) |
-| `memory/` | what Kelpy knows about this server, as Markdown |
+| `memory/` | what Kelpy knows about this server, as Markdown; with the memory shared, it is in the shared folder instead, with the records (`server.db`), and only administrators can open it (see [Shared memory](Installation-and-first-run#shared-memory)) |
 | `workspace/` | the default folder for the agent's work; `workspace/files/` holds the files you upload, readable by the user who started Kelpy only |
 
 `data/` is readable only by the user who started Kelpy. API keys entered in the Web UI or the terminal are kept in
