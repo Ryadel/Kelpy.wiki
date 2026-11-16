@@ -101,3 +101,8 @@ Answers are concise; turn on *Explanations* under the message box for a conversa
 explained in plain words: what it does and why, what to expect, and how to check it worked. The answer stays concise,
 and each explanation shows in a panel under its step; *Close explanations* under the answer folds them all. Every
 code block and panel has its own *Copy*, and *Copy* under an answer takes it whole, in Markdown.
+
+While an answer is written, the Web UI shows a short passage of lore above the message box: a creature from the
+world's folklore or from the Internet's own, with its source, a new one every 12 seconds (it waits while the pointer
+is on it). Its × hides it until that answer ends; the crossed eye turns it off in that browser, and *Show lore while
+Kelpy thinks* in the menu at the top right turns it back on.
