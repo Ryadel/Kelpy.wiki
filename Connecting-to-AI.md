@@ -105,4 +105,5 @@ code block and panel has its own *Copy*, and *Copy* under an answer takes it who
 While an answer is written, the Web UI shows a short passage of lore above the message box: a creature from the
 world's folklore or from the Internet's own, with its source, a new one every 12 seconds (it waits while the pointer
 is on it). Its × hides it until that answer ends; the crossed eye turns it off in that browser, and *Show lore while
-Kelpy thinks* in the menu at the top right turns it back on.
+Kelpy thinks* in the menu at the top right turns it back on. The band adjusts its height to each passage, with a
+gentle transition that respects reduced-motion preferences.
