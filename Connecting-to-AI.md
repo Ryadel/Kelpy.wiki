@@ -106,4 +106,10 @@ While an answer is written, the Web UI shows a short passage of lore above the m
 world's folklore or from the Internet's own, with its source, a new one every 12 seconds (it waits while the pointer
 is on it). Its × hides it until that answer ends; the crossed eye turns it off in that browser, and *Show lore while
 Kelpy thinks* in the menu at the top right turns it back on. The band adjusts its height to each passage, with a
-gentle transition that respects reduced-motion preferences.
+gentle transition that respects reduced-motion preferences, and steps aside while an action waits for your approval.
+
+<p><img src="images/web-thinking-dark.png" alt="An answer being prepared: Thinking… under the question, and a passage of lore with its source above the message box" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-thinking-light.png" alt="An answer being prepared: Thinking… under the question, and a passage of lore with its source above the message box, light theme" width="880"></p>
+</details>

@@ -123,6 +123,12 @@ Kelpy can still change such a file:
 - **Checks say only whether they passed**: a check's messages, such as `php -l`'s, may quote the file, so neither
   the card nor the model sees them. The card gives the command to run to see them.
 
+<p><img src="images/web-secret-edit-dark.png" alt="A change of a .env file waiting for approval: only the host replaced, at lines 3 and 7, and why it always asks" width="880"></p>
+
+<details><summary>Light theme</summary>
+<p><img src="images/web-secret-edit-light.png" alt="A change of a .env file waiting for approval: only the host replaced, at lines 3 and 7, and why it always asks, light theme" width="880"></p>
+</details>
+
 ### Services
 
 Kelpy starts, stops, restarts, reloads, enables or disables a service: systemd on Linux, the service manager on
