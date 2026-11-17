@@ -29,7 +29,8 @@ The mode cannot be chosen with System access None. A command Kelpy writes asks o
 tell what it does, except in Auto with System access Full. There it runs without asking, unless it looks like it
 deletes files or databases, formats or overwrites a disk, restarts or shuts down the computer, removes packages or
 Windows features, runs code it downloads or decodes, or changes the firewall, the network, SSH, the sudo or login
-rules, the accounts or the boot: then its card says why, and it waits for you. Kelpy recognizes these by the text of
+rules, the accounts or the boot, or names a file that may hold secrets: then its card says why, and it waits for
+you. Kelpy recognizes these by the text of
 the command, which is no guarantee: a command can do the same in ways Kelpy does not recognize. Choose Auto with Full
 when you trust the model with the server.
 
@@ -98,8 +99,29 @@ approved, Kelpy:
    and the card says so.
 
 A file with Windows line ends keeps them. Kelpy's own `data/` folder and files over 20 MiB are never changed this
-way. A file that may hold secrets (see below) can be written whole, never edited, and its current content is not
-shown in the diff.
+way. The model can ask to replace every occurrence of a piece of text instead of exactly one; a change that would
+make the file larger than 20 MiB is refused before anything is written.
+
+A file that may hold secrets is never shown to the model. Kelpy recognises such a file in three ways:
+- by its name (see below);
+- by its text, when a password, a secret, a connection string or an API or access key is given a value, as in
+  `Password=`, `"ApiKey": ` or `<password>`. This is how an `appsettings.json` or a `web.config` is recognised;
+  `PasswordAuthentication no` is not enough;
+- because the model marks the file as sensitive.
+
+Kelpy can still change such a file:
+
+- **Written whole**: the diff does not show its current content. A new file that may hold secrets asks like any
+  new file, and on Linux and macOS is readable by Kelpy's account only.
+- **Edited**: the model gives the exact text to replace, for example as you gave it in the conversation. The card
+  shows only that text and its replacement, at each line where it occurs, and nothing around them. The model learns
+  only how many times the text occurred.
+- **Always asks**: a change of an existing file could tell the model something about it, such as whether a text is
+  in it or whether it already holds a content. So each one, edited or written whole, waits for your approval, in
+  Auto too. When the change cannot be made (the text is not there, it occurs more than once, or nothing would
+  change), the card says why. The model is told only if you approve; if you deny, it learns only that you denied it.
+- **Checks say only whether they passed**: a check's messages, such as `php -l`'s, may quote the file, so neither
+  the card nor the model sees them. The card gives the command to run to see them.
 
 ### Services
 
@@ -176,8 +198,21 @@ the built-in looks.
 
 Kelpy's own file reading refuses files that may hold secrets: private keys and certificates with their keys,
 `.env` files, `wp-config.php`, password stores, `/etc/shadow`, the Windows registry hives, SSH and GnuPG folders,
-and its own `data/` folder. A link to such a file is refused too. A command Kelpy writes is told not to read them,
-but only your approval stops it. Only regular files are read, never folders, named pipes or devices. A folder shows
+and its own `data/` folder. A link to such a file is refused too.
+
+The model is told that the values in these files, and in any file with passwords, keys, tokens or connection
+strings, must never reach the AI service:
+- **Never**: a command that shows their content.
+- **Fine**: a command that shows none of it: whether the file exists, its size, date, permissions, encoding or line
+  ends, a hash, or how many lines start with a key's name. A count of lines matching a value is not fine: counts
+  asked one after another can spell the value out.
+- **Asks in Auto**: a command that names a file Kelpy recognises by its name waits for your approval, for that
+  reason.
+- **Changes**: made with the file edit above, never with a command.
+- **Your consent does not change this**: when the content itself is needed, Kelpy gives you the command to run
+  outside it.
+
+This rule is in what the model is told, not checked by Kelpy: only your approval stops a command that breaks it. Only regular files are read, never folders, named pipes or devices. A folder shows
 up to 500 entries, and counts the others up to 10,000.
 
 ## Restart as administrator
