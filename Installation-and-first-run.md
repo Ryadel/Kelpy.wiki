@@ -176,7 +176,7 @@ whether answers can start, and the account Kelpy runs as. In an interactive term
 [terminal UI](Terminal-UI); without one, such as from cron, Kelpy prints them:
 
 ```text
-Kelpy v0.5.4
+Kelpy v0.6.0
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2
@@ -191,12 +191,12 @@ Press Ctrl+C to stop.
 With a vault (see [Files and secrets](Files-and-secrets#the-vault)), a `Vault:` line says whether it is locked or
 was unlocked with the SSH key of the session. Without administrator rights the account line says so, as in `jsmith (not root)` or `you (not elevated)`, followed
 by what fails and how to start Kelpy with them. A provider that cannot answer yet shows what is missing, as in
-`not signed in: sign in from the Web UI or run kelpy provider`.
+`not signed in: Ctrl+P in the terminal UI, the Web UI or kelpy provider`.
 
 At the end of the first run on a desktop, Kelpy opens the link in your browser; later, run `kelpy open`. The code
 is new at every start, so a link from an earlier start no longer signs in. Kelpy listens on `127.0.0.1` only, and reuses the port of its last start when it is free.
 
-On first use the Web UI asks how Kelpy connects to AI: see [Connecting to AI](Connecting-to-AI).
+On first use the Web UI and the terminal UI ask how Kelpy connects to AI: see [Connecting to AI](Connecting-to-AI).
 
 ## Through SSH
 

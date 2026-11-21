@@ -249,7 +249,9 @@ without them, once the work that needed them is done.
 
 The terminal button in the top bar opens the Command log beside the conversation: every action in order, with its
 time, state, exit code and duration. Commands show as they ran; other actions show as a line in another colour.
-Each entry's output opens on a click. The log is kept with the conversation in `data/kelpy.db`.
+Each entry's output opens on a click. The log is kept with the conversation in `data/kelpy.db`. Drag its left edge
+to make it wider or narrower; a double click on the edge gives back the usual width. The list of conversations on
+the left resizes the same way, and the browser keeps both widths.
 
 - **Restore**, on a file change with a backup, puts the file back as it was before that change. A dialog shows the
   diff first, and the file is written only if it is still as shown; the version replaced is backed up too. This is your own action: it does not depend on the

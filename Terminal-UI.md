@@ -6,7 +6,7 @@ or SSH session; closing it leaves Kelpy running. With none running, it starts Ke
 terminal, such as from cron, Kelpy prints the start-up lines instead.
 
 The terminal UI and the Web UI show the same conversations: a message sent in one shows in the other as the answer
-is written. Plans, the Command log, files, secrets and the provider settings are in the Web UI.
+is written. Plans, the Command log, files and secrets are in the Web UI; how Kelpy connects to AI is set up in both.
 
 ## Start screen
 
@@ -56,6 +56,27 @@ the panel over the conversation; Esc closes it.
 <p><img src="images/tui-panel-light.png" alt="The side panel open over the conversation, light" width="700"></p>
 </details>
 
+## Setting up AI
+
+Ctrl+P opens the setup over the conversation: how Kelpy connects to AI, then the service, the key or the sign-in,
+and the model, as in [Connecting to AI](Connecting-to-AI). It opens by itself when Kelpy has no AI yet, and when a
+ChatGPT sign-in has ended or the key is missing, at that question. The side panel's *Model* line names the key.
+
+- **API key**: the steps to get one and the key page, then the key, shown as dots and never kept in the message
+  history; paste it with the terminal's paste keys. Then the models the service lists: type to search, or Enter
+  uses the name typed.
+- **ChatGPT plan**: signing in as the Codex CLI shows the address, a QR code of it and the code to approve on any
+  device, a phone included. Signing in as an agent shows the address to open; if the browser cannot reach Kelpy
+  afterwards, paste the address it was sent to. Ctrl+O opens an address in this computer's browser, where there is
+  one.
+- **Local model**: Ollama's address, empty for this computer. Where Ollama is missing, Kelpy shows the command it
+  would run and installs it once you choose *Install Ollama*; then a model that fits the computer's memory,
+  downloaded if needed. Esc hides an installation or a download, which goes on.
+
+Esc goes back one question, and closes the setup from the first; Ctrl+P closes it at any step. Inline, as over SSH,
+the setup takes the footer, and what each step explains, such as the QR code, is written into the terminal's
+history above it.
+
 ## Over SSH
 
 <p><img src="images/tui-inline-dark.png" alt="The terminal UI inline: the start banner and the conversation in the terminal's history, the decision waiting and the status line at the bottom" width="800"></p>
@@ -88,11 +109,14 @@ mark.
 | Up, Down | Bring back the messages sent in the open conversation; Down goes forward again to what you were writing |
 | 1, 2, 3 | On the start screen, open that recent conversation |
 | Ctrl+R | List the conversations: Enter opens one, `n` starts a new one, Esc goes back |
-| Ctrl+O | Open the Web UI in the browser, signed in (not over SSH) |
+| Ctrl+O | Open the Web UI in the browser, signed in (not over SSH); in the setup, the address it shows |
+| Ctrl+P | Set up how Kelpy connects to AI; close the setup |
 | Esc | Stop the answer being written; close the panel or the list |
+| Tab | Put the suggested next message, shown in grey in the empty box, in the message |
 | Ctrl+Y, Ctrl+N | Approve or deny the action waiting for a decision |
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
 | F2, F4 | Change System access, Explanations of the open conversation |
+| F5 | Turn the suggested next message on or off, for every conversation and interface |
 | Ctrl+B | Hide or show the side panel; on a narrower terminal, open it over the conversation |
 | PgUp, PgDn | Scroll the conversation |
 | Ctrl+C | Quit: the terminal UI that started Kelpy stops it, after asking if an answer is being written |

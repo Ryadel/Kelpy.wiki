@@ -1,7 +1,8 @@
 # Connecting to AI
 
 Kelpy needs a model to talk to. Choose it in the Web UI, which asks on first use (later: the provider menu in the
-top bar, *Change provider*), or run `kelpy provider` in a terminal. There are four ways:
+top bar, *Change provider*), in the terminal UI with Ctrl+P, or with `kelpy provider` in a terminal. The three ask
+the same questions in the same order. There are four ways:
 
 | Way | Paid by | Where prompts go |
 |---|---|---|
@@ -11,7 +12,12 @@ top bar, *Change provider*), or run `kelpy provider` in a terminal. There are fo
 | Local model | your hardware | your network, except Ollama's cloud models |
 
 The choice is saved in `config.toml`. API keys are never written to disk: a key entered in the Web UI or in the
-terminal stays in memory until Kelpy stops, and the Web UI asks for it again at the next start.
+terminal stays in memory until Kelpy stops, and the Web UI and the terminal UI ask for it again at the next start.
+
+In the terminal UI, the setup opens by itself when Kelpy has no AI yet, and again when a ChatGPT sign-in has ended
+or a key is missing; Esc goes back one question and closes it from the first. The key is shown as dots and never
+enters the message history. It is the only way to set up AI over Kelpy's own SSH server, which has no shell for
+`kelpy provider` (see [Terminal UI](Terminal-UI#setting-up-ai)).
 
 After the service, choose the model. Kelpy asks the service for its list: the recommended models come first, then
 the others; you can also type a model's name.
@@ -75,8 +81,8 @@ environment variable: see [Command line](Command-line).
 ## Local model
 
 **Ollama**, on this computer or another one on your network. Leave the address empty for Ollama on this computer
-(`http://localhost:11434/v1`), or enter `http://<address>:11434/v1`. The Web UI lists the installed models and
-suggests others for the computer's memory, and downloads them; a download goes on if you close the dialog. Cloud
+(`http://localhost:11434/v1`), or enter `http://<address>:11434/v1`. Kelpy lists the installed models, suggests
+others for the computer's memory and downloads them; in the Web UI a download goes on if you close the dialog. Cloud
 models, whose names end in `cloud`, run on ollama.com: their prompts leave your network.
 
 When Ollama is not installed on this computer, *Install Ollama* (or `kelpy provider`) shows the command Kelpy would
@@ -101,6 +107,13 @@ Answers are concise; turn on *Explanations* under the message box for a conversa
 explained in plain words: what it does and why, what to expect, and how to check it worked. The answer stays concise,
 and each explanation shows in a panel under its step; *Close explanations* under the answer folds them all. Every
 code block and panel has its own *Copy*, and *Copy* under an answer takes it whole, in Markdown.
+
+When an answer ends, Kelpy asks the model for the message you would likely send next and shows it in grey in the
+empty message box, in the Web UI and in the terminal UI. Tab puts it in the box; sending stays with you, and typing
+drops it. It never suggests deleting, stopping or overwriting something unless the conversation was already heading
+there. Each suggestion is one more request to the model, so it counts toward a plan's usage or an API key's cost:
+*Suggest the next message* in the menu at the top right turns it off or on for every conversation and interface, as
+do F5 in the terminal UI and `enabled` under `[suggestions]` in `config.toml`.
 
 While an answer is written, the Web UI shows a short passage of lore above the message box: a creature from the
 world's folklore or from the Internet's own, with its source, a new one every 12 seconds (it waits while the pointer

@@ -34,8 +34,8 @@ Every connection, its decision and its end are written to `logs/remote.log` in t
 | Forwarding | to the Web UI's port only: `ssh -N -p 2222 -L 54321:127.0.0.1:54321 admin@server`, then open the Web UI link |
 
 Forward the Web UI's own port number, as Kelpy accepts requests only for the address it printed. At most 8 sessions
-are open at once, each with at most 8 channels (terminal UIs, SFTP sessions, forwards), and 16 connections waiting to
-sign in. A connection has 10 seconds to start and 2 and a half minutes to be allowed; a session idle for an hour is
+are open at once, each with at most 8 terminal UIs and SFTP sessions and 16 forwarded connections, and 16 connections
+waiting to sign in. A page closed frees its forwarded connection. A connection has 10 seconds to start and 2 and a half minutes to be allowed; a session idle for an hour is
 closed.
 
 ## While Kelpy can be reached

@@ -44,8 +44,8 @@ history (`--inline`, `--fullscreen`); `--theme` sets its colours where the termi
 
 ## kelpy provider
 
-Without options, `kelpy provider` asks the same questions as the Web UI: how Kelpy connects to AI, then the
-service, the key or the sign-in, and the model, chosen from the list the service gives. See
+Without options, `kelpy provider` asks the same questions as the Web UI and the terminal UI's Ctrl+P: how Kelpy
+connects to AI, then the service, the key or the sign-in, and the model, chosen from the list the service gives. See
 [Connecting to AI](Connecting-to-AI).
 
 With `--service`, it sets the provider without questions:

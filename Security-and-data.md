@@ -60,8 +60,8 @@ passphrase or SSH key.
 ## What leaves the computer
 
 Kelpy connects only to the AI service you chose, and for a ChatGPT plan to OpenAI's sign-in service. Your
-messages, the conversation so far and `memory/MEMORY.md` are sent to that service with every message; in a long
-conversation, a summary of the older messages, written by the same service, takes their place. With System access
+messages, the conversation so far and `memory/MEMORY.md` are sent to that service with every message, and once more
+after each answer while the next message is suggested; in a long conversation, a summary of the older messages, written by the same service, takes their place. With System access
 Read-only, what Kelpy reads on the system goes too: command output as it is, Kelpy masking only the secrets it
 knows, and the files it reads, never those that may hold secrets: of an edit to one of them, the service learns
 only how many times its text occurred (see [System access](System-access)). With a

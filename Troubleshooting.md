@@ -35,8 +35,8 @@ settings. A code expires after 15 minutes: get a new one.
 
 **Signing in as an agent: the browser cannot reach Kelpy after approval**. OpenAI sends the browser back to
 `http://127.0.0.1:<port>/auth/callback`. When Kelpy runs on a server, either open the Web UI through an SSH tunnel
-before signing in, or sign in by running `kelpy provider` on the server: when the browser's page cannot be
-reached, copy its address from the address bar and paste it there.
+before signing in, or sign in from the terminal UI (Ctrl+P), over SSH too, or by running `kelpy provider` on the
+server: when the browser's page cannot be reached, copy its address from the address bar and paste it there.
 
 **"OpenAI did not confirm that the ChatGPT session was revoked"**. Kelpy is signed out, but OpenAI could not be
 reached; the session ends on its own within 30 days.
