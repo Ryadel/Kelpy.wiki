@@ -73,6 +73,12 @@ ChatGPT sign-in has ended or the key is missing, at that question. The side pane
   would run and installs it once you choose *Install Ollama*; then a model that fits the computer's memory,
   downloaded if needed. Esc hides an installation or a download, which goes on.
 
+<p><img src="images/tui-setup-dark.png" alt="The setup over the start screen: signing in with a ChatGPT plan, the QR code of the address, the address and the code to approve" width="800"></p>
+
+<details><summary>On a light terminal</summary>
+<p><img src="images/tui-setup-light.png" alt="The setup on a light terminal: the QR code, the address and the code to approve" width="800"></p>
+</details>
+
 Esc goes back one question, and closes the setup from the first; Ctrl+P closes it at any step. Inline, as over SSH,
 the setup takes the footer, and what each step explains, such as the QR code, is written into the terminal's
 history above it.
