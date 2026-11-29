@@ -176,7 +176,7 @@ whether answers can start, and the account Kelpy runs as. In an interactive term
 [terminal UI](Terminal-UI); without one, such as from cron, Kelpy prints them:
 
 ```text
-Kelpy v0.6.1
+Kelpy v0.6.2
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2

@@ -32,10 +32,11 @@ no links. Over SSH neither is offered: the browser would be the server's; use th
 <p><img src="images/tui-conversation-light.png" alt="A conversation on a light terminal" width="880"></p>
 </details>
 
-Each action Kelpy took shows as one line. What waits for a decision shows whole: the reason, the command or the
-change, each step of a plan and why it always asks. Ctrl+Y approves it, Ctrl+N denies it. Each of your messages
-shows the time it was written. The message box at the bottom shows the conversation's System access and Approval
-mode; Shift+Tab, F2 and F4 change them (see [System access](System-access)).
+Each action Kelpy took shows as one line. What waits for a decision shows whole: the reason, the command or the change,
+each step of a plan and why it always asks. Ctrl+Y approves it, Ctrl+N denies it. Each of your messages shows the time
+it was written; once your last one scrolls out of the top, its first line stays there, marked ↑. The message box at the
+bottom shows the conversation's System access and Approval mode; Shift+Tab, F2 and F4 change them (see [System
+access](System-access)).
 
 On a terminal 120 columns wide or more, a side panel beside the conversation shows its state: how much of the model's
 context the latest answer took, the model, System access, Approval mode, Explanations and what waits for you. Ctrl+B
@@ -110,14 +111,14 @@ mark.
 
 | Key | Action |
 |---|---|
-| Enter | Send the message; the first message of a new conversation creates it |
+| Enter | Send the message; the first message of a new conversation creates it. While an answer is written, the message waits under it and Kelpy reads it at its next step |
 | Shift+Enter, Alt+Enter | Start a new line in the message (Shift+Enter where the terminal tells it from Enter) |
 | Up, Down | Bring back the messages sent in the open conversation; Down goes forward again to what you were writing |
 | 1, 2, 3 | On the start screen, open that recent conversation |
 | Ctrl+R | List the conversations: Enter opens one, `n` starts a new one, Esc goes back |
 | Ctrl+O | Open the Web UI in the browser, signed in (not over SSH); in the setup, the address it shows |
 | Ctrl+P | Set up how Kelpy connects to AI; close the setup |
-| Esc | Stop the answer being written; close the panel or the list |
+| Esc | Stop the answer being written, the messages waiting back in the box; close the panel or the list |
 | Tab | Put the suggested next message, shown in grey in the empty box, in the message |
 | Ctrl+Y, Ctrl+N | Approve or deny the action waiting for a decision |
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
