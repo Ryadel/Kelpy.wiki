@@ -33,7 +33,9 @@ no links. Over SSH neither is offered: the browser would be the server's; use th
 </details>
 
 Each action Kelpy took shows as one line. What waits for a decision shows whole: the reason, the command or the change,
-each step of a plan and why it always asks. Ctrl+Y approves it, Ctrl+N denies it. Each of your messages shows the time
+each step of a plan and why it asks. Ctrl+Y approves it, Ctrl+N denies it, and Alt+Y always approves a command's
+reason for the rest of the conversation (see [System access](System-access)); F6 lists what the conversation always
+approves, and Enter revokes one. Each of your messages shows the time
 it was written; once your last one scrolls out of the top, its first line stays there, marked ↑. The message box at the
 bottom shows the conversation's System access and Approval mode; Shift+Tab, F2 and F4 change them (see [System
 access](System-access)).
@@ -121,6 +123,8 @@ mark.
 | Esc | Stop the answer being written, the messages waiting back in the box; close the panel or the list |
 | Tab | Put the suggested next message, shown in grey in the empty box, in the message |
 | Ctrl+Y, Ctrl+N | Approve or deny the action waiting for a decision |
+| Alt+Y | Approve the command waiting and always approve its reason in the conversation |
+| F6 | What the open conversation always approves: Enter revokes one |
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
 | F2, F4 | Change System access, Explanations of the open conversation |
 | F5 | Turn the suggested next message on or off, for every conversation and interface |

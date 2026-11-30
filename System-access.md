@@ -34,6 +34,12 @@ you. Kelpy recognizes these by the text of
 the command, which is no guarantee: a command can do the same in ways Kelpy does not recognize. Choose Auto with Full
 when you trust the model with the server.
 
+On such a card, *Always approve (for this conversation)* approves the command and that reason for the rest of the
+conversation: every later command that asks only for the same reason (any deletion, any file that may hold secrets,
+and so on) runs without asking, and its card says so. Other reasons still ask. What a conversation always approves
+shows under the message box, with how many commands ran because of it, and *Revoke* makes them ask again; a new
+conversation starts with none. The changes on the floor below never offer it.
+
 Some changes always ask outside a plan, in every mode, because a mistake could lock you out, keep
 the system from starting or lose data: files of the SSH, sudo, login, firewall, network or boot configuration (on
 Windows, the system folder); stopping, restarting or disabling SSH, remote management or the network; removing
@@ -213,7 +219,7 @@ strings, must never reach the AI service:
   ends, a hash, or how many lines start with a key's name. A count of lines matching a value is not fine: counts
   asked one after another can spell the value out.
 - **Asks in Auto**: a command that names a file Kelpy recognises by its name waits for your approval, for that
-  reason.
+  reason, unless you chose *Always approve* for it in the conversation.
 - **Changes**: made with the file edit above, never with a command.
 - **Your consent does not change this**: when the content itself is needed, Kelpy gives you the command to run
   outside it.
