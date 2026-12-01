@@ -104,9 +104,9 @@ by itself.
 
 You can write while Kelpy works. A message sent during an answer waits under it, marked *Waiting*, and Kelpy reads it
 at its next step: after the results of the actions it is running, or once it answers. The answer ends there and goes
-on after your message, so a correction or an addition changes what Kelpy does next. *Take back* puts a waiting
-message back in the message box; *Stop* puts back every message still waiting. While the model only writes, with no
-actions, there is no step in between: the message is answered as soon as the answer ends.
+on after your message, so a correction or an addition changes what Kelpy does next. *Edit* puts a waiting message
+back in the message box to change it; *Stop* puts back every message still waiting. While the model only writes,
+with no actions, there is no step in between: the message is answered as soon as the answer ends.
 
 Once your last message scrolls out of sight, a bar at the top shows it, *Your last message*; select it to go back to
 it. On the right edge, a mark for each of your messages shows where it is in the conversation: point at one to read

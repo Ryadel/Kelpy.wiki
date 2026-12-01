@@ -36,9 +36,11 @@ when you trust the model with the server.
 
 On such a card, *Always approve (for this conversation)* approves the command and that reason for the rest of the
 conversation: every later command that asks only for the same reason (any deletion, any file that may hold secrets,
-and so on) runs without asking, and its card says so. Other reasons still ask. What a conversation always approves
-shows under the message box, with how many commands ran because of it, and *Revoke* makes them ask again; a new
-conversation starts with none. The changes on the floor below never offer it.
+and so on) runs without asking, and its card says so. Other reasons still ask: a command with several reasons, such
+as one that deletes files and restarts the computer, runs without asking only when each of them is always approved,
+otherwise it asks for the first one that is not. What a conversation always approves shows under the message box,
+with how many commands ran because of it, and *Revoke* makes them ask again; a new conversation starts with none. The
+changes on the floor below never offer it.
 
 Some changes always ask outside a plan, in every mode, because a mistake could lock you out, keep
 the system from starting or lose data: files of the SSH, sudo, login, firewall, network or boot configuration (on
