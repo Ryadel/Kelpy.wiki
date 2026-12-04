@@ -44,6 +44,12 @@ reached; the session ends on its own within 30 days.
 **Signed out, but "Kelpy could not delete data/chatgpt-session.toml"**. Another program held the file. Delete it
 yourself; if OpenAI did not confirm the revocation either, the next start would sign in again with it.
 
+**An answer ends with *Failed***. The reason shows next to *Failed*, and stays after a reload. It is also written
+to `logs/provider.log` in the Kelpy home, with the time, the conversation and the model, so that you can see how
+often it happens and when. *The answer failed without a reason; the provider sent …* means the AI service ended
+the answer without saying why: what follows is what it sent. Send the message again; if it keeps happening, the
+lines of `logs/provider.log` show whether it follows a time of day, a model or long conversations.
+
 **OpenRouter refuses a free model**. Check Settings, Privacy in OpenRouter: some free models need providers that
 may train on prompts.
 

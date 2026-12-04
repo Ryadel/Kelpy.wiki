@@ -49,6 +49,8 @@ Everything is in the Kelpy home:
 | `data/last-port` | the port of the last start |
 | `data/ssh_host_ed25519_key` | only after a start with `--ssh`: the SSH server's host key |
 | `logs/remote.log` | every remote connection, its decision and its end |
+| `logs/provider.log` | each answer that failed, or that the AI service ended early: when, the conversation, the model and why |
+| `logs/storage.log` | database calls that took a second or more, with how many calls waited behind them |
 | `data/vault.json` | only once you create a vault: the secrets kept in it, encrypted (see [Files and secrets](Files-and-secrets#the-vault)) |
 | `memory/` | what Kelpy knows about this server, as Markdown; with the memory shared, it is in the shared folder instead, with the records (`server.db`), and only administrators can open it (see [Shared memory](Installation-and-first-run#shared-memory)) |
 | `workspace/` | the default folder for the agent's work; `workspace/files/` holds the files you upload, readable by the user who started Kelpy only |
