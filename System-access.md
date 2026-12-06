@@ -273,15 +273,21 @@ the left resizes the same way, and the browser keeps both widths.
 The model reads at most about 16 KiB of each output, its beginning and its end; the Command log keeps up to
 256 KiB.
 
-## Unexpected changes
+## Changed outside Kelpy
 
 After each change it checked, Kelpy records what it left: a file's content, a service's state, whether a package is
 installed. It compares the server with these records when it starts, before answers (at most once a minute) and when
-you ask. A difference, such as a file edited by hand, shows in a bar above the conversation, with the diff for a
-file, and the model is told so it can explain it. Kelpy never reverts it by itself. *Accept* keeps what is there and
-expects it from now on; *Put back* writes Kelpy's version again, after a backup, as your own action, only if the
-file is still as its dialog showed it. A new change by
-Kelpy replaces its record. Package updates are not differences: Kelpy records that a package is installed, not its
+you ask. A difference, such as a file edited by hand, shows in the bar *Changed outside Kelpy* above the
+conversation, with the diff for a file: the lines with `-` are Kelpy's version, those with `+` what is there now.
+The model is told so it can explain it. Kelpy never reverts it by itself:
+
+- *Keep modified file* (*Keep current state* for a service or a package) takes what is there now as expected from
+  then on. *Keep all* does it for every difference.
+- *Revert to Kelpy's version* writes Kelpy's version of a file again, after a backup, as your own action, only if
+  the file is still as its dialog showed it.
+
+A new change by Kelpy replaces its record, and so does a command Kelpy runs: what it changes among the recorded
+files, services and packages is recorded as left by that command, not shown as a change made outside Kelpy. Package updates are not differences: Kelpy records that a package is installed, not its
 version.
 
 ## Memory

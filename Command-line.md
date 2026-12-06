@@ -30,6 +30,7 @@
 | `--minion-port <PORT>` | The port of Minion mode, `7439` unless given |
 | `--minion-allow <ADDRESS>` | Let Minion mode's clients from this address, or network such as `192.0.2.0/24`, connect without asking; they still need the token |
 | `--minion-name <ADDRESS>` | An address clients reach this computer by that it cannot see itself, such as a public one behind NAT, for Minion mode's certificate |
+| `--minion-local` | Serve Minion mode on this computer only (`127.0.0.1`), over plain HTTP and without a certificate, for clients that come through an SSH tunnel |
 | `--minion-cert <FILE>`, `--minion-key <FILE>` | Your certificate chain and key (PEM) for Minion mode, in place of the minion's own CA |
 | `--port <PORT>` | The Web UI's port for this start, in place of the one in `config.toml` |
 | `--shutdown-after <DURATION>` | Stop after this time, such as `30m`, `2h` or `1h30m` |

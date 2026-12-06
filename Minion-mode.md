@@ -39,6 +39,19 @@ public address behind NAT, needs `--minion-name 203.0.113.7`; a name pointing to
 For clients that trust only public CAs, give your own certificate with `--minion-cert <chain.pem>` and
 `--minion-key <key.pem>`.
 
+## Through an SSH tunnel
+
+When clients reach the computer through an SSH tunnel, the tunnel encrypts the connection already. Start Kelpy with
+`--minion-local`: Minion mode then listens on `127.0.0.1` only, over plain HTTP, with no certificate to trust and no
+port to open in the firewall. On the client's computer, forward a local port to it:
+
+```sh
+ssh -L 7439:127.0.0.1:7439 admin@server.example
+```
+
+and connect to `http://localhost:7439/mcp` with the token. The clients show as connecting from `127.0.0.1`;
+`--minion-allow 127.0.0.1` lets them in without asking, as it does any program on the server that has the token.
+
 ## The token
 
 Each client sends the token as `Authorization: Bearer <token>`. It is kept in `data/minion-token` and stays the
@@ -66,7 +79,9 @@ client too: the first answer counts. An approval waiting in a conversation not o
 in the terminal UI's last row. A call cancelled on the client, with Esc in Claude Code, stops here too: an action
 waiting is not carried out, one running is stopped.
 
-The client can read Kelpy's memory of this computer, starting from its index. The notes it adds are signed with its
+As it connects, the client is told which computer this is and the account commands run as, how its calls are
+approved, how to work as Kelpy's own model does, Kelpy's memory index, and what was changed outside Kelpy. It can
+read Kelpy's memory of this computer further. The notes it adds are signed with its
 name, so you and Kelpy see who wrote them.
 
 ## Connecting a client
@@ -99,3 +114,6 @@ To check the connection first, a wrong token must be refused with its reason:
 ```sh
 curl --cacert minion-ca.pem -H "Authorization: Bearer test" https://server.example:7439/mcp
 ```
+
+On Windows, add `--ssl-no-revoke`: the minion's CA publishes no revocation list, which Windows' `curl` checks by
+default.
