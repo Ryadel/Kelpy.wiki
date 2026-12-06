@@ -7,5 +7,6 @@
 - [Terminal UI](Terminal-UI)
 - [Command line](Command-line)
 - [Remote access](Remote-access)
+- [Minion mode](Minion-mode)
 - [Security and data](Security-and-data)
 - [Troubleshooting](Troubleshooting)

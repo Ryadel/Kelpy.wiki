@@ -176,7 +176,7 @@ whether answers can start, and the account Kelpy runs as. In an interactive term
 [terminal UI](Terminal-UI); without one, such as from cron, Kelpy prints them:
 
 ```text
-Kelpy v0.6.5
+Kelpy v0.6.6
 
 Agent runtime started.
 Web UI:   http://127.0.0.1:54321/#code=K7QM-4ZP2
@@ -216,9 +216,9 @@ are installed only with a valid signature. See [Command line](Command-line#kelpy
 
 ## Stopping
 
-Kelpy lives in the terminal that started it and stops on Ctrl+C, when that terminal session ends, with `kelpy stop`
-from another terminal, or with *Stop Kelpy* in the Web UI. Answers being written are stopped and saved as
-interrupted; open connections get at most 10 seconds to close.
+Kelpy lives in the terminal that started it. Use Ctrl+Q in the terminal UI, Ctrl+C in the plain console, `kelpy stop`
+from another terminal, or *Stop Kelpy* in the Web UI. It also stops when its terminal session ends. Answers being
+written are stopped and saved as interrupted. Open connections get at most 10 seconds to close.
 
 To keep Kelpy available for a while without watching it, give it a limit:
 

@@ -122,9 +122,10 @@ and each explanation shows in a panel under its step; *Close explanations* under
 code block and panel has its own *Copy*, and *Copy* under an answer takes it whole, in Markdown.
 
 When an answer ends, Kelpy asks the model for the message you would likely send next and shows it in grey in the
-empty message box, in the Web UI and in the terminal UI. Tab puts it in the box; sending stays with you, and typing
-drops it. It never suggests deleting, stopping or overwriting something unless the conversation was already heading
-there. Each suggestion is one more request to the model, so it counts toward a plan's usage or an API key's cost:
+empty message box, in the Web UI and in the terminal UI. Tab puts it in the box for you to send. In the Web UI,
+the suggestion returns when you clear the message box. It never suggests deleting, stopping or overwriting
+something unless the conversation was already heading there. Each suggestion is one more request to the model,
+so it counts toward a plan's usage or an API key's cost.
 *Suggest the next message* in the menu at the top right turns it off or on for every conversation and interface, as
 do F5 in the terminal UI and `enabled` under `[suggestions]` in `config.toml`.
 

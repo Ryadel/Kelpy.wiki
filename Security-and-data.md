@@ -3,7 +3,9 @@
 ## Who can reach Kelpy
 
 Kelpy listens on `127.0.0.1` only: from another computer it is reached through an SSH tunnel, or through its own SSH
-server when started with `--ssh`, where each connection waits for your approval (see [Remote access](Remote-access)). It
+server when started with `--ssh`, where each connection waits for your approval (see [Remote access](Remote-access)).
+With [Minion mode](Minion-mode) on, it also serves its tools over HTTPS on a port of its own, to clients that send its
+token and that you allow. It
 rejects requests whose `Host` is not its own loopback address, which protects against DNS rebinding, and
 state-changing requests from other web pages. The Web UI cannot be embedded in other pages.
 
@@ -48,6 +50,8 @@ Everything is in the Kelpy home:
 | `data/chatgpt-session.toml` | only with *Save the sign-in on this computer*: what renews the ChatGPT session, never an access token |
 | `data/last-port` | the port of the last start |
 | `data/ssh_host_ed25519_key` | only after a start with `--ssh`: the SSH server's host key |
+| `data/minion-ca.pem`, `data/minion-ca.key` | only once Minion mode has been on: its CA, for clients to trust, and the CA's key |
+| `data/minion-token` | only once Minion mode has been on: the token its clients send |
 | `logs/remote.log` | every remote connection, its decision and its end |
 | `logs/provider.log` | each answer that failed, or that the AI service ended early: when, the conversation, the model and why |
 | `logs/storage.log` | database calls that took a second or more, with how many calls waited behind them |

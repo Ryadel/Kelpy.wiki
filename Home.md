@@ -37,6 +37,7 @@ conversations alongside the Web UI.
 - [Terminal UI](Terminal-UI): the conversations in a terminal, inline over SSH, and its keys.
 - [Command line](Command-line): commands and options.
 - [Remote access](Remote-access): Kelpy's own SSH server, with each connection approved by you.
+- [Minion mode](Minion-mode): this Kelpy's tools used by another Kelpy or an MCP client, with each client approved by you.
 - [Security and data](Security-and-data): what Kelpy stores, where, and who can reach it.
 - [Troubleshooting](Troubleshooting): messages you may see, and what to do.
 

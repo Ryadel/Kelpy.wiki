@@ -26,6 +26,12 @@
 | `--theme <dark\|light>` | The terminal's background, for the terminal UI's colours, where the terminal does not tell it |
 | `--ssh [PORT]` | Also start Kelpy's own SSH server, each connection approved by you: see [Remote access](Remote-access). Without another limit, Kelpy stops after 1h without activity |
 | `--allow-key <FINGERPRINT>` | With `--ssh`, let the key with this fingerprint connect without asking |
+| `--minion` | Also serve this Kelpy's tools to another Kelpy or an MCP client, each client approved by you: see [Minion mode](Minion-mode). Without another limit, Kelpy stops after 1h without activity |
+| `--minion-port <PORT>` | The port of Minion mode, `7439` unless given |
+| `--minion-allow <ADDRESS>` | Let Minion mode's clients from this address, or network such as `192.0.2.0/24`, connect without asking; they still need the token |
+| `--minion-name <ADDRESS>` | An address clients reach this computer by that it cannot see itself, such as a public one behind NAT, for Minion mode's certificate |
+| `--minion-cert <FILE>`, `--minion-key <FILE>` | Your certificate chain and key (PEM) for Minion mode, in place of the minion's own CA |
+| `--port <PORT>` | The Web UI's port for this start, in place of the one in `config.toml` |
 | `--shutdown-after <DURATION>` | Stop after this time, such as `30m`, `2h` or `1h30m` |
 | `--shutdown-idle <DURATION>` | Stop after this long without activity; work in progress always counts as activity |
 

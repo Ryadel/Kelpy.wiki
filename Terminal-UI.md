@@ -128,8 +128,9 @@ mark.
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
 | F2, F4 | Change System access, Explanations of the open conversation |
 | F5 | Turn the suggested next message on or off, for every conversation and interface |
+| F7 | Minion mode: Enter turns it on or off, `n` replaces the token (see [Minion mode](Minion-mode)) |
 | Ctrl+B | Hide or show the side panel; on a narrower terminal, open it over the conversation |
 | PgUp, PgDn | Scroll the conversation |
-| Ctrl+C | Quit: the terminal UI that started Kelpy stops it, after asking if an answer is being written |
+| Ctrl+Q | Quit. The terminal UI that started Kelpy stops it, after asking if an answer is being written |
 
 The line at the bottom shows the keys that apply at the moment, as many as fit.
