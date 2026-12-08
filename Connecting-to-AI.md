@@ -2,11 +2,12 @@
 
 Kelpy needs a model to talk to. Choose it in the Web UI, which asks on first use (later: the provider menu in the
 top bar, *Change provider*), in the terminal UI with Ctrl+P, or with `kelpy provider` in a terminal. The three ask
-the same questions in the same order. There are four ways:
+the same questions in the same order. There are five ways:
 
 | Way | Paid by | Where prompts go |
 |---|---|---|
 | ChatGPT plan | the ChatGPT plan you already have | OpenAI |
+| GitHub Copilot plan | the monthly credits of the Copilot plan you already have | GitHub, and the model's provider through it |
 | Free online service | nobody, within the service's limits | the service; some may use them for training |
 | API key | per use, to the provider | the provider |
 | Local model | your hardware | your network, except Ollama's cloud models |
@@ -14,7 +15,7 @@ the same questions in the same order. There are four ways:
 The choice is saved in `config.toml`. API keys are never written to disk: a key entered in the Web UI or in the
 terminal stays in memory until Kelpy stops, and the Web UI and the terminal UI ask for it again at the next start.
 
-In the terminal UI, the setup opens by itself when Kelpy has no AI yet, and again when a ChatGPT sign-in has ended
+In the terminal UI, the setup opens by itself when Kelpy has no AI yet, and again when a ChatGPT or Copilot sign-in has ended
 or a key is missing; Esc goes back one question and closes it from the first. The key is shown as dots and never
 enters the message history. It is the only way to set up AI over Kelpy's own SSH server, which has no shell for
 `kelpy provider` (see [Terminal UI](Terminal-UI#setting-up-ai)).
@@ -51,6 +52,35 @@ again, with any account; it is refused while a session uses the registration. Th
 account until you remove it there. To reuse a registration on another server without registering again, use
 *Download registration file* on one Kelpy and *Upload registration file…* on the other, or run
 `kelpy provider --export-agent <FILE>` and `kelpy provider --import-agent <FILE>`. The file holds no secrets.
+
+## GitHub Copilot plan
+
+Answers use the monthly credits of your Copilot plan: Free, Pro, Pro+, Business or Enterprise. Each model has a
+price in credits per million tokens read and written, and some models cost none. Once signed in, Kelpy lists the
+models your plan offers, with their prices, and the credits used this month. On a plan still billed in premium
+requests, each model shows instead how many premium requests one request uses, such as 1× or 10×.
+
+First choose GitHub.com, or GitHub Enterprise with your enterprise's address (`acme.ghe.com`). Then one of two ways
+to sign in, both with a short code that you approve on any device, by address or QR code:
+
+| | Sign in as VS Code's Copilot | Sign in with Kelpy's GitHub app |
+|---|---|---|
+| How GitHub sees it | as VS Code's Copilot extension | as *Kelpy AI*, an app of its own in your GitHub settings |
+| Organizations | see VS Code | see Kelpy, and their owners allow it or suspend it |
+| Limits | not GitHub's program for apps, and may stop working | an organization may have to allow Kelpy first |
+| Suits | starters | organizations, and usage that must be allowed and tracked apart |
+
+Kelpy's GitHub app asks for no permission: it cannot read or change your repositories. Your GitHub sign-in is sent
+only to GitHub and to the Copilot address your plan names.
+
+An answer that runs tools calls the model several times, each reading the conversation again: it uses more credits
+than a plain answer. When the month's credits are used up, choose an included model, or allow more in GitHub's
+Copilot settings if your plan permits it.
+
+The session ends when Kelpy stops. With *Save the sign-in on this computer*, it survives restarts instead: Kelpy
+saves what renews it in `data/copilot-session.toml` until you sign out; a sign-in that does not expire, as VS
+Code's, is saved itself. GitHub ends a sign-in only from its own settings: *Sign out* forgets it in Kelpy and deletes
+that file, and GitHub's *Settings*, *Applications* revokes it everywhere.
 
 ## Free online services
 

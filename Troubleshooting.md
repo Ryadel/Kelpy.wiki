@@ -44,6 +44,18 @@ reached; the session ends on its own within 30 days.
 **Signed out, but "Kelpy could not delete data/chatgpt-session.toml"**. Another program held the file. Delete it
 yourself; if OpenAI did not confirm the revocation either, the next start would sign in again with it.
 
+**GitHub Copilot: "this GitHub account has no Copilot plan that Kelpy can use"**. Turn on Copilot Free in
+GitHub's Copilot settings, or sign in with another account. In an organization, the plan may come from it: an
+owner must give you a Copilot seat.
+
+**GitHub Copilot: signing in with Kelpy's GitHub app works, but the organization's plan is not used**. The
+organization's owners allow Kelpy in its settings, under GitHub Apps; until then only your personal plan answers.
+Signing in as VS Code's Copilot needs no such step.
+
+**GitHub Copilot: "this month's Copilot credits are used up"**. Choose an included model, which costs no credits,
+or allow more in GitHub's Copilot settings if your plan permits it. The credits start again on the date Kelpy shows
+under the models.
+
 **An answer ends with *Failed***. The reason shows next to *Failed*, and stays after a reload. It is also written
 to `logs/provider.log` in the Kelpy home, with the time, the conversation and the model, so that you can see how
 often it happens and when. *The answer failed without a reason; the provider sent …* means the AI service ended

@@ -63,7 +63,7 @@ the panel over the conversation; Esc closes it.
 
 Ctrl+P opens the setup over the conversation: how Kelpy connects to AI, then the service, the key or the sign-in,
 and the model, as in [Connecting to AI](Connecting-to-AI). It opens by itself when Kelpy has no AI yet, and when a
-ChatGPT sign-in has ended or the key is missing, at that question. The side panel's *Model* line names the key.
+ChatGPT or Copilot sign-in has ended or the key is missing, at that question. The side panel's *Model* line names the key.
 
 - **API key**: the steps to get one and the key page, then the key, shown as dots and never kept in the message
   history; paste it with the terminal's paste keys. Then the models the service lists: type to search, or Enter
@@ -72,6 +72,8 @@ ChatGPT sign-in has ended or the key is missing, at that question. The side pane
   device, a phone included. Signing in as an agent shows the address to open; if the browser cannot reach Kelpy
   afterwards, paste the address it was sent to. Ctrl+O opens an address in this computer's browser, where there is
   one.
+- **GitHub Copilot plan**: GitHub.com or GitHub Enterprise, then the way to sign in; the address, a QR code of it and
+  the code to approve on any device. Then the plan's models, each with its price in credits.
 - **Local model**: Ollama's address, empty for this computer. Where Ollama is missing, Kelpy shows the command it
   would run and installs it once you choose *Install Ollama*; then a model that fits the computer's memory,
   downloaded if needed. Esc hides an installation or a download, which goes on.
@@ -128,7 +130,7 @@ mark.
 | Shift+Tab, F3 | Change the Approval mode of the open conversation |
 | F2, F4 | Change System access, Explanations of the open conversation |
 | F5 | Turn the suggested next message on or off, for every conversation and interface |
-| F7 | Minion mode: Enter turns it on or off, `n` replaces the token (see [Minion mode](Minion-mode)) |
+| F7 | Minion mode: off, opens the window that turns it on (`a`, `p` choose what new clients start with); on, goes between its console and the conversations (see [Minion mode](Minion-mode#the-console)) |
 | Ctrl+B | Hide or show the side panel; on a narrower terminal, open it over the conversation |
 | PgUp, PgDn | Scroll the conversation |
 | Ctrl+Q | Quit. The terminal UI that started Kelpy stops it, after asking if an answer is being written |

@@ -28,9 +28,11 @@
 | `--allow-key <FINGERPRINT>` | With `--ssh`, let the key with this fingerprint connect without asking |
 | `--minion` | Also serve this Kelpy's tools to another Kelpy or an MCP client, each client approved by you: see [Minion mode](Minion-mode). Without another limit, Kelpy stops after 1h without activity |
 | `--minion-port <PORT>` | The port of Minion mode, `7439` unless given |
+| `--minion-access <ACCESS>` | The System access a new Minion mode client starts with: `read-only` (the default) or `full`. Change a client's afterwards in its conversation |
+| `--minion-approval <MODE>` | The Approval mode a new Minion mode client starts with: `ask` (the default) or `auto` |
 | `--minion-allow <ADDRESS>` | Let Minion mode's clients from this address, or network such as `192.0.2.0/24`, connect without asking; they still need the token |
 | `--minion-name <ADDRESS>` | An address clients reach this computer by that it cannot see itself, such as a public one behind NAT, for Minion mode's certificate |
-| `--minion-local` | Serve Minion mode on this computer only (`127.0.0.1`), over plain HTTP and without a certificate, for clients that come through an SSH tunnel |
+| `--minion-local` | Serve Minion mode on this computer only (`127.0.0.1`), over plain HTTP and without a certificate, for clients that come through an SSH tunnel. It does not turn Minion mode on: add `--minion`, or turn it on from the interfaces |
 | `--minion-cert <FILE>`, `--minion-key <FILE>` | Your certificate chain and key (PEM) for Minion mode, in place of the minion's own CA |
 | `--port <PORT>` | The Web UI's port for this start, in place of the one in `config.toml` |
 | `--shutdown-after <DURATION>` | Stop after this time, such as `30m`, `2h` or `1h30m` |
@@ -59,7 +61,7 @@ With `--service`, it sets the provider without questions:
 
 | Option | Meaning |
 |---|---|
-| `--service <ID>` | The service: `chatgpt`, `gemini`, `groq`, `openrouter`, `mistral`, `anthropic`, `openai`, `openai-compatible`, `ollama` or `local-server` |
+| `--service <ID>` | The service: `chatgpt`, `copilot`, `gemini`, `groq`, `openrouter`, `mistral`, `anthropic`, `openai`, `openai-compatible`, `ollama` or `local-server` |
 | `--model <NAME>` | The model, such as `claude-opus-5-5` |
 | `--base-url <URL>` | The API address, for services without one of their own |
 | `--key-from <VARIABLE>` | The environment variable holding the API key. Keys are never given on the command line |

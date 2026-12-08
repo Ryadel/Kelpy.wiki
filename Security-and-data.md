@@ -48,6 +48,7 @@ Everything is in the Kelpy home:
 | `data/runtime.json` | the running Kelpy's PID, address, access code and command-line token; removed when it stops |
 | `data/chatgpt.toml` | the ChatGPT agent registration: this installation's id, the app's id and its account; no secrets |
 | `data/chatgpt-session.toml` | only with *Save the sign-in on this computer*: what renews the ChatGPT session, never an access token |
+| `data/copilot-session.toml` | only with *Save the sign-in on this computer*: what renews the GitHub Copilot session, or the sign-in itself when it does not expire |
 | `data/last-port` | the port of the last start |
 | `data/ssh_host_ed25519_key` | only after a start with `--ssh`: the SSH server's host key |
 | `data/minion-ca.pem`, `data/minion-ca.key` | only once Minion mode has been on: its CA, for clients to trust, and the CA's key |
@@ -65,7 +66,8 @@ passphrase or SSH key.
 
 ## What leaves the computer
 
-Kelpy connects only to the AI service you chose, and for a ChatGPT plan to OpenAI's sign-in service. Your
+Kelpy connects only to the AI service you chose, for a ChatGPT plan to OpenAI's sign-in service, and for a GitHub
+Copilot plan to GitHub and to the Copilot address the plan names. Your
 messages, the conversation so far and `memory/MEMORY.md` are sent to that service with every message, and once more
 after each answer while the next message is suggested; in a long conversation, a summary of the older messages, written by the same service, takes their place. With System access
 Read-only, what Kelpy reads on the system goes too: command output as it is, Kelpy masking only the secrets it
@@ -77,4 +79,4 @@ local model all of it stays on your network, except with Ollama's cloud models.
 
 New work is refused at once, answers being written are stopped and saved as interrupted, and open connections get
 at most 10 seconds to close. Browser sessions and API keys end, secrets not kept in the vault are forgotten, and the vault is locked. A ChatGPT session is revoked at OpenAI, unless you
-saved the sign-in on this computer. Nothing of Kelpy keeps running.
+saved the sign-in on this computer; a Copilot session not saved is forgotten, and GitHub's settings revoke it. Nothing of Kelpy keeps running.

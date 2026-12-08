@@ -31,7 +31,8 @@ conversations alongside the Web UI.
 
 - [Installation and first run](Installation-and-first-run): the install command, the Kelpy home, the first run,
   reaching the Web UI locally or through SSH.
-- [Connecting to AI](Connecting-to-AI): a ChatGPT plan, a free online service, an API key or a local model.
+- [Connecting to AI](Connecting-to-AI): a ChatGPT or GitHub Copilot plan, a free online service, an API key or a
+  local model.
 - [System access](System-access): what Kelpy may look at and change, when it asks, the Command log and the memory.
 - [Files and secrets](Files-and-secrets): uploading files, secrets Kelpy uses by name, and the vault that keeps them.
 - [Terminal UI](Terminal-UI): the conversations in a terminal, inline over SSH, and its keys.
