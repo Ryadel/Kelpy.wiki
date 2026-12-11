@@ -110,8 +110,14 @@ computer. The console shows what new clients start with, and changes it for the 
 An action that asks for approval asks on this computer and, when the client can ask you (Claude Code can), on the
 client too: the first answer counts. The client approves or denies that one action: only you, on this computer, switch
 its conversation to Auto. An approval waiting in a conversation not open shows in the Web UI list and
-in the terminal UI's last row. A call cancelled on the client, with Esc in Claude Code, stops here too: an action
-waiting is not carried out, one running is stopped.
+in the terminal UI's last row.
+
+A call not finished within 20 seconds, because it waits for approval or still runs, answers the client "Not
+finished yet" with a ticket and goes on here: the client gets its result with the `await_call` tool, and is told so
+as it connects. Clients give calls up after a timeout of their own (Claude Code in VS Code after about 40 seconds),
+so an approval you give later still counts, and the call runs once. A call cancelled on the client within those 20
+seconds, with Esc in Claude Code, stops here too: an action waiting is not carried out, one running is stopped.
+After them, deny or stop it here.
 
 As it connects, the client is told which computer this is and the account commands run as, how its calls are
 approved, how to work as Kelpy's own model does, Kelpy's memory index, and what was changed outside Kelpy. It can
