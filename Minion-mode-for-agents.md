@@ -16,8 +16,8 @@ run as, how your calls are approved, and Kelpy's memory index of that computer. 
 
 ## Connecting
 
-First, if Kelpy's tools for this server are already in your session (an MCP server such as `kelpy-server`, with
-tools like `run_command`, `read_file` and `await_call`), skip this section and work.
+First, if Kelpy's tools for this server are already in your session (an MCP server such as `kelpy-server-example-7439`,
+with tools like `run_command`, `read_file` and `await_call`), skip this section and work.
 
 Otherwise set up your user's computer, so that your client connects when it starts. Do not try to connect in the
 conversation you are in: a client reads its MCP servers when it starts. Ask your user which way: **permanently**,
@@ -40,23 +40,24 @@ administrator's instructions or Kelpy's console under *Connect*:
    file, as a variable of the user, not of one shell.
 2. **The address**, such as `https://server.example:7439/mcp`, or `http://localhost:5539/mcp` through an SSH tunnel
    your user opens.
-3. **The token** of an access, sent as `Authorization: Bearer <token>`. Your user sets it as the variable
-   `KELPY_MINION_TOKEN` of their user. You never see it: never ask for it, read it, print it or write it anywhere.
-   Ask your user to set it, and wait.
+3. **The token** of an access, sent as `Authorization: Bearer <token>`. Your user sets it as a variable of their user
+   named after the address, such as `KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439`, so that each minion, or each tunnel, has
+   its own. You never see it: never ask for it, read it, print it or write it anywhere. Ask your user to set it, and
+   wait.
 
 Then register the server, its token read from the variable when the client connects. Claude Code, in single quotes
 so that the shell leaves the variable to Claude Code:
 
 ```sh
-claude mcp add --scope user --transport http kelpy-server https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN}'
+claude mcp add --scope user --transport http kelpy-server-example-7439 https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439}'
 ```
 
 Codex, in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.kelpy-server]
+[mcp_servers.kelpy-server-example-7439]
 url = "https://server.example:7439/mcp"
-bearer_token_env_var = "KELPY_MINION_TOKEN"
+bearer_token_env_var = "KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439"
 ```
 
 For now only, with a pairing code: ask your user for one, made in Kelpy's console (valid 10 minutes, once), and send

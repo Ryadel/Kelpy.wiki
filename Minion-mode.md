@@ -85,7 +85,9 @@ ssh -L 7439:127.0.0.1:7439 admin@server.example
 
 and connect to `http://localhost:7439/mcp` with an access's token. When the local port differs, such as
 `ssh -L 5539:127.0.0.1:7439 …`, give `http://localhost:5539/mcp` as the address clients use, in *Advanced*: the
-console's lines and the agent's instructions then use it. The clients show as connecting from `127.0.0.1`.
+console's lines and the agent's instructions then use it. The clients show as connecting from `127.0.0.1`. An
+address clients use is `https://`, or `http://` to `localhost` only: Kelpy refuses plain HTTP to another computer,
+which would send the token in the clear.
 
 ## Accesses and tokens
 
@@ -181,21 +183,23 @@ name, so you and Kelpy see who wrote them.
 
 ## Connecting a client
 
-To set up an AI agent, *Copy instructions for your agent* in the Web UI's console copies a short text to paste into
-its conversation: the address clients use, the minion's CA when it has its own, how to set up its computer once so
-that its client connects at every start, how to work with the minion, and the link to
-[Minion mode for AI agents](Minion-mode-for-agents), the full guide written for agents. The token is never in it:
-you set it yourself, from an access, as the variable `KELPY_MINION_TOKEN` of your user, and the agent's client reads
-it when it connects. If Kelpy's tools are in its session already, the agent skips the setup.
+To set up an AI agent, *Copy instructions for your agent* in the Web UI's console copies a short text to paste into its
+conversation: the address clients use, the minion's CA when it has its own, how to set up its computer once so that its
+client connects at every start, how to work with the minion, and the link to [Minion mode for AI
+agents](Minion-mode-for-agents), the full guide written for agents. The token is never in it: you set it yourself, from
+an access, as a variable of your user named after the address, such as `KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439`, and the
+agent's client reads it when it connects. Each address, such as two SSH tunnels on two local ports, gets a server name
+and a variable of its own, so that their configurations live side by side. If Kelpy's tools are in its session already,
+the agent skips the setup.
 
 The Web UI's console shows these lines with the address filled in, and the token of the access chosen, hidden
 until shown.
 
-Claude Code, its token read from `KELPY_MINION_TOKEN` (single quotes, so that the shell leaves the variable to
-Claude Code):
+Claude Code, its token read from `KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439` (single quotes, so that the shell leaves the
+variable to Claude Code):
 
 ```sh
-claude mcp add --scope user --transport http kelpy-server https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN}'
+claude mcp add --scope user --transport http kelpy-server-example-7439 https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439}'
 ```
 
 Claude Code trusts the CAs of the system: on Windows, add the minion's CA to your user's trusted roots once:
@@ -208,12 +212,13 @@ or set `NODE_EXTRA_CA_CERTS` to the file, as a variable of your user. Claude Cod
 conversation starts: start a new one, or restart it (in VS Code, all its windows) if a variable of your user changed,
 then check with `/mcp`.
 
-Codex, in `~/.codex/config.toml`, with the token in `KELPY_MINION_TOKEN` and the CA in `CODEX_CA_CERTIFICATE`:
+Codex, in `~/.codex/config.toml`, with the token in `KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439` and the CA in
+`CODEX_CA_CERTIFICATE`:
 
 ```toml
-[mcp_servers.kelpy-server]
+[mcp_servers.kelpy-server-example-7439]
 url = "https://server.example:7439/mcp"
-bearer_token_env_var = "KELPY_MINION_TOKEN"
+bearer_token_env_var = "KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439"
 ```
 
 To check the connection first, a wrong token must be refused with its reason:
