@@ -30,7 +30,8 @@ While Minion mode is on, the Web UI and the terminal UI show its console in plac
 a colour nothing else in Kelpy uses: a glance tells which Kelpy serves as a minion. The Web UI is violet across the
 page; the terminal UI keeps its background and shows violet on the band at the top.
 
-- **Connect**: the addresses, the token, the certificate, and in the Web UI the lines for Claude Code and Codex.
+- **Connect**: the addresses, the token, the certificate, and in the Web UI the lines for Claude Code and Codex
+  and the instructions to paste into an AI agent's conversation.
 - **New clients start with**: their System access and Approval mode, for the clients that connect from now on.
 - **Clients**: those asking to connect, to allow or refuse, and those connected, each with its own System access
   and Approval mode, changed on its row, and *Disconnect*.
@@ -125,6 +126,11 @@ read Kelpy's memory of this computer further. The notes it adds are signed with 
 name, so you and Kelpy see who wrote them.
 
 ## Connecting a client
+
+To set up an AI agent, *Copy instructions for your agent* in the Web UI's console copies a short text to paste into
+its conversation: this computer's address, how to connect and how to work with the minion, and the link to
+[Minion mode for AI agents](Minion-mode-for-agents), the full guide written for agents. The token is not in it:
+give it to the agent's configuration apart.
 
 The Web UI's console shows these lines with the address and token filled in.
 

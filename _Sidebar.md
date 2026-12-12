@@ -8,5 +8,6 @@
 - [Command line](Command-line)
 - [Remote access](Remote-access)
 - [Minion mode](Minion-mode)
+  - [For AI agents](Minion-mode-for-agents)
 - [Security and data](Security-and-data)
 - [Troubleshooting](Troubleshooting)
