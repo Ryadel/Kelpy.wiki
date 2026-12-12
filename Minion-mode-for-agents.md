@@ -16,24 +16,40 @@ run as, how your calls are approved, and Kelpy's memory index of that computer. 
 
 ## Connecting
 
-You need three things from the administrator, all shown in Kelpy's console under *Connect*:
+First, if Kelpy's tools for this server are already in your session (an MCP server such as `kelpy-server`, with
+tools like `run_command`, `read_file` and `await_call`), skip this section and work.
 
-- **The address**, such as `https://server.example:7439/mcp`, or `http://localhost:7439/mcp` through an SSH tunnel.
-- **The token**, sent as `Authorization: Bearer <token>` with every request. Keep it out of files, commits and
-  messages: whoever has it can ask to work on that computer. Prefer an environment variable, such as
-  `KELPY_MINION_TOKEN`.
-- **The minion's CA** (`kelpy-minion-ca.pem`), unless the minion is reached through an SSH tunnel or has a public
-  certificate. Your client trusts it once: `NODE_EXTRA_CA_CERTS` for Claude Code, `CODEX_CA_CERTIFICATE` for Codex.
+Otherwise set up your user's computer, so that your client connects when it starts. Do not try to connect in the
+conversation you are in: a client reads its MCP servers when it starts. Ask your user which way: **permanently**,
+with an access of theirs (below), or **for now only**, with a pairing code (further below). Three things, from the
+administrator's instructions or Kelpy's console under *Connect*:
 
-Claude Code:
+1. **The minion's certificate**, unless the address is `http://` (an SSH tunnel) or the minion has a certificate
+   from a public CA. The instructions carry the minion's CA, which is public. Without them, fetch it from the minion
+   itself, without a token, and have your user compare its SHA-256 fingerprint with the one Kelpy's console shows,
+   before trusting it:
+
+   ```sh
+   curl -k https://server.example:7439/ca.pem -o ~/kelpy-minion-ca.pem
+   openssl x509 -noout -fingerprint -sha256 -in ~/kelpy-minion-ca.pem
+   ```
+
+   Then make the client trust it at every start. On Windows, add it to the user's trusted roots
+   (`certutil -user -addstore Root "%USERPROFILE%\kelpy-minion-ca.pem"`: Windows asks your user to confirm), which
+   Claude Code reads. Otherwise set `NODE_EXTRA_CA_CERTS` (Claude Code) or `CODEX_CA_CERTIFICATE` (Codex) to the
+   file, as a variable of the user, not of one shell.
+2. **The address**, such as `https://server.example:7439/mcp`, or `http://localhost:5539/mcp` through an SSH tunnel
+   your user opens.
+3. **The token** of an access, sent as `Authorization: Bearer <token>`. Your user sets it as the variable
+   `KELPY_MINION_TOKEN` of their user. You never see it: never ask for it, read it, print it or write it anywhere.
+   Ask your user to set it, and wait.
+
+Then register the server, its token read from the variable when the client connects. Claude Code, in single quotes
+so that the shell leaves the variable to Claude Code:
 
 ```sh
-claude mcp add --transport http kelpy-server https://server.example:7439/mcp --header "Authorization: Bearer $KELPY_MINION_TOKEN"
-NODE_EXTRA_CA_CERTS=~/kelpy-minion-ca.pem claude
+claude mcp add --scope user --transport http kelpy-server https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN}'
 ```
-
-In PowerShell the variable is `$env:KELPY_MINION_TOKEN`, and the CA is set with
-`$env:NODE_EXTRA_CA_CERTS = "$HOME\kelpy-minion-ca.pem"` before starting `claude`.
 
 Codex, in `~/.codex/config.toml`:
 
@@ -43,21 +59,33 @@ url = "https://server.example:7439/mcp"
 bearer_token_env_var = "KELPY_MINION_TOKEN"
 ```
 
-An MCP server added while you run usually shows only in a new session of your client: say so to your user rather
-than guess.
+For now only, with a pairing code: ask your user for one, made in Kelpy's console (valid 10 minutes, once), and send
+it, with a name for what you are, to the address with `/pair` in place of `/mcp`, trusting the certificate as in 1
+(on Windows add `--ssl-no-revoke`):
 
-The first time, your client waits until the administrator allows it on the minion. What the minion answers, and
-what to do:
+```sh
+curl --cacert ~/kelpy-minion-ca.pem -H "Content-Type: application/json" \
+  -d '{"code": "K7QM-3XPA", "name": "Claude Code on the office PC"}' https://server.example:7439/pair
+```
+
+The answer's `token` works until Minion mode stops or the administrator removes its access. Register the server as
+above with that token written in the header, at `--scope local`, and nowhere else. *Wrong pairing code* counts as a
+try: a few void the code. *No pairing code is waiting* means it expired or was used: ask for a new one.
+
+Tell your user to start a new conversation, or to restart the client (in VS Code, all its windows) if a variable of
+their user changed; then check with `/mcp` that the server is connected.
+
+The minion may ask the administrator about each new client. What the minion answers, and what to do:
 
 | Answer (HTTP 403) | What to do |
 |---|---|
 | *This client is waiting to be allowed on the minion* | Ask your user to allow it in Kelpy's console, then connect again. |
-| *Wrong or missing token* | The token is missing or mistyped: ask for it again. |
-| *The minion's token was renewed* | Ask for the new token. |
+| *Wrong or missing token* | The variable is not set, or not seen by the client: ask your user to check it, and to restart the client. |
+| *The token of this access was renewed, or the access removed* | Ask your user to set the new token. |
 | *This client was refused on the minion* | Stop: it stays refused until Minion mode starts again. |
 
 A certificate error means your client does not trust the minion's CA yet, or connects by a name the certificate
-does not have: ask for the CA, or for the address to use.
+does not have: tell your user, with the address you used.
 
 ## Making calls
 
@@ -71,6 +99,9 @@ does not have: ask for the CA, or for the address to use.
 - **Approvals**: a call that changes the system usually waits for approval: in Kelpy's console and, when your client
   can ask its user (Claude Code can), from your user too. The first answer counts. A denied call: do not ask for it
   again unless told to.
+- **Full trust**: the administrator may give your client Full trust: your calls then run without asking, the
+  riskiest included. Work as carefully as when each call is approved: say what you are about to change before you
+  change it, and never ask for Full trust yourself.
 - **Prefer Kelpy's own tools** to commands where one fits (`read_file`, `write_file`, `list_directory`,
   `service_status`, `manage_service`, `recent_logs`, `listening_ports`, `installed_packages`, `system_info`):
   Kelpy shows them better to the administrator, and can put back what they change.

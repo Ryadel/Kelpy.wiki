@@ -13,7 +13,12 @@ kelpy --minion
 
 Or choose *Minion mode* in the Web UI menu, or press F7 in the terminal UI, and choose what new clients start with.
 Kelpy then serves MCP over HTTPS on port 7439, or the one given with `--minion-port`. The start-up lines and the
-console (below) show the addresses to connect to, the token and the certificate's fingerprint.
+console (below) show the address clients use, the accesses with their tokens and the certificate's fingerprint.
+
+*Advanced* in the Web UI's dialog sets what the command line sets otherwise: the port, the connection (the minion's
+own CA, your certificate, or this computer only for an SSH tunnel), other names or addresses of this computer, the
+address clients use, whether each new client is confirmed, the addresses let in without confirming, and when Minion
+mode closes without calls. Kelpy keeps them for the next start; options given on the command line count instead.
 
 Started with `--minion` and without another limit, Kelpy stops after 1 hour without activity. Turned on from the Web
 UI or the terminal UI, Minion mode closes after an hour without calls and Kelpy keeps running.
@@ -30,11 +35,12 @@ While Minion mode is on, the Web UI and the terminal UI show its console in plac
 a colour nothing else in Kelpy uses: a glance tells which Kelpy serves as a minion. The Web UI is violet across the
 page; the terminal UI keeps its background and shows violet on the band at the top.
 
-- **Connect**: the addresses, the token, the certificate, and in the Web UI the lines for Claude Code and Codex
-  and the instructions to paste into an AI agent's conversation.
-- **New clients start with**: their System access and Approval mode, for the clients that connect from now on.
+- **Connect**: the address clients use, the accesses with their tokens, the pairing code, the certificate, and in
+  the Web UI the lines for Claude Code and Codex and the instructions to paste into an AI agent's conversation.
+- **New clients start with**: their System access and Approval mode, for the clients that connect from now on, and
+  *Confirm each new client, whatever its access*.
 - **Clients**: those asking to connect, to allow or refuse, and those connected, each with its own System access
-  and Approval mode, changed on its row, and *Disconnect*.
+  and Approval mode, changed on its row, *Full trust* and *Disconnect*.
 - **Activity**: every call of every client as it happens, newest first, with its outcome and, under it, the
   reason the client's model gave for it. The client's prompts stay on the client: only its calls reach this
   computer.
@@ -42,16 +48,19 @@ page; the terminal UI keeps its background and shows violet on the band at the t
   action would do and why. Approve or deny it there (Ctrl+Y or Ctrl+N in the terminal UI), or on the client.
 
 *Kelpy's own conversations*, at the bottom of the Web UI's console, shows the usual page; *Minion* at its top
-comes back. In the terminal UI, F7 goes from one to the other. Its keys in the console: Tab between the clients
-and the new clients, the arrows to choose a client, `a` and `p` to change the System access and the Approval
-mode, `d` to disconnect the client, `n` for a new token, `t` to turn Minion mode off; in a narrow terminal, `c`
-shows the connection details.
+comes back. In the terminal UI, F7 goes from one to the other. Its keys in the console: Tab between the clients,
+the new clients and the accesses, the arrows to choose one, `a` and `p` to change the System access and the
+Approval mode, `d` to disconnect the client, `u` twice to give it Full trust and once to take it back; on an
+access, `n` twice for a new token, `x` twice to remove it and `f` to confirm its new clients or not, `o` for a new
+pairing code and `O` to void it; on the new clients, `f` confirms every new client or not; `t` turns Minion mode
+off; in a narrow terminal, `c` shows the connection details.
 
 ## The certificate
 
 Kelpy makes a CA of its own at the first start and keeps it in `data/minion-ca.pem`, with its key in
 `data/minion-ca.key`, readable only by you. Each client trusts that CA once: download it with *Download the minion's
-CA* in the Web UI's console, or copy the file. Compare its fingerprint with the one Kelpy shows:
+CA* in the Web UI's console, copy the file, or fetch it from the minion itself at `/ca.pem`, without a token: it is
+public, sent with every connection. Compare its fingerprint with the one Kelpy shows:
 
 ```sh
 openssl x509 -noout -fingerprint -sha256 -in minion-ca.pem
@@ -74,27 +83,72 @@ terminal UI or the Web UI, and then serves the same way. On the client's compute
 ssh -L 7439:127.0.0.1:7439 admin@server.example
 ```
 
-and connect to `http://localhost:7439/mcp` with the token. The clients show as connecting from `127.0.0.1`;
-`--minion-allow 127.0.0.1` lets them in without asking, as it does any program on the server that has the token.
+and connect to `http://localhost:7439/mcp` with an access's token. When the local port differs, such as
+`ssh -L 5539:127.0.0.1:7439 …`, give `http://localhost:5539/mcp` as the address clients use, in *Advanced*: the
+console's lines and the agent's instructions then use it. The clients show as connecting from `127.0.0.1`.
 
-## The token
+## Accesses and tokens
 
-Each client sends the token as `Authorization: Bearer <token>`. It is kept in `data/minion-token` and stays the
-same from one start to the next, so the clients' configurations keep working. *New token* in the Web UI's console,
-or `n` in the terminal UI's, replaces it: the old one stops working at once and the clients connected are dropped. A client
-with a wrong token is told so.
+Each client sends the token of an access as `Authorization: Bearer <token>`; without one it is refused, and told
+why. An access is named after who or what uses it, such as *Office PC* or *Claude Code on my laptop*, and has a
+token of its own. Accesses are kept in `data/minion-accesses.json`, readable only by you, and stay from one start to
+the next, so the clients' configurations keep working.
 
-## Approving each client
+In the console's *Connect*, *Add* makes a new access; on an access, *New token* replaces its token and *Remove*
+removes it. Either way the old token stops working at once and only the clients that came in by that access are
+dropped: the others go on. Give each computer, or each person, its own access: the one that is lost or no longer
+needed is removed alone.
 
-Each client waits until you allow it, like an SSH connection: in the terminal UI (Ctrl+Y allow, Ctrl+N deny) or in
-the Web UI. Kelpy shows the address and the name the client gives, such as `inspector-cli/2.17.0` for the MCP Inspector. A refused client
+The token of the versions before 0.7.3 (`data/minion-token`) becomes the access *Default*, so the clients already
+set up keep connecting.
+
+## Pairing code
+
+For a client to connect now, without an access made for it: *New pairing code* in the console's *Connect* (`o` in
+the terminal UI) shows a code such as `K7QM-3XPA`, valid 10 minutes and once. Tell it to the client's user, or to
+the agent; the client sends it to the minion at `/pair`, with the name of what it is:
+
+```sh
+curl --cacert kelpy-minion-ca.pem -H "Content-Type: application/json" \
+  -d '{"code": "K7QM-3XPA", "name": "Codex on the laptop"}' https://server.example:7439/pair
+```
+
+and gets back the token of a *temporary* access named after it, listed with the others: its client is let in with
+it, as with any access, until Minion mode stops or you remove the access. The code itself is never a token. Five
+wrong codes void it; the code, used, voided or expired, lets nobody else in. Each exchange, and each wrong code, is
+written to `logs/remote.log`, never the code itself.
+
+## Confirming each new client
+
+A client with an access's token is let in. To be asked about each new client as well, like a new SSH host, turn on
+*Confirm each new client* on an access, or *Confirm each new client, whatever its access* in *New clients start
+with*, or start Kelpy with `--minion-confirm-clients`. The access *Default*, carried over from the versions before,
+confirms each new client, as they did.
+
+A client to confirm waits until you allow it: in the terminal UI (Ctrl+Y allow, Ctrl+N deny) or in the Web UI.
+Kelpy shows the address, the name the client gives, such as `inspector-cli/2.17.0` for the MCP Inspector, and the
+access it came in by. These tell clients apart on the console: they prove nothing, the token does. A refused client
 stays refused until Minion mode stops. A client allowed or refused is written to `logs/remote.log`.
 
-*Disconnect* on a client's row drops it: its call under way stops, and it cannot connect again until Minion mode
-starts again or the token is renewed, even from an address of `--minion-allow`.
+`--minion-allow 192.0.2.7` lets clients from that address in without being confirmed, and `--minion-allow
+192.0.2.0/24` those from a network. They still need an access's token.
 
-`--minion-allow 192.0.2.7` lets clients from that address connect without asking, and `--minion-allow
-192.0.2.0/24` those from a network. They still need the token.
+*Disconnect* on a client's row drops it: its call under way stops, and it cannot connect again until Minion mode
+starts again or its access's token is renewed, even from an address of `--minion-allow`.
+
+## Full trust
+
+*Full trust* on a client's row lets every call of that client run without asking, **the actions that always ask
+included**: SSH, the firewall, the network, boot files, reboots, removing packages, deleting files, files that may
+hold secrets. Changes run even when its conversation is Read-only; never when it is None. Risky commands are
+recognised by their text, which is no guarantee: give it only to a client you watch, for work you would approve
+call after call anyway. Turning it on asks you to confirm (in the terminal UI, `u` twice).
+
+It belongs to that client only, for as long as it is connected: another client from the same address, or the same
+client after Minion mode starts again, does not have it. Its conversation's System access and Approval mode do not
+change: turned off, they decide again at once, for the calls already queued too. The row shows *FULL TRUST*; each
+call it let through is marked in the activity and in its conversation (*Ran under Full trust*), and turning it on or
+off is written to `logs/remote.log`.
 
 ## What a client can do
 
@@ -128,24 +182,31 @@ name, so you and Kelpy see who wrote them.
 ## Connecting a client
 
 To set up an AI agent, *Copy instructions for your agent* in the Web UI's console copies a short text to paste into
-its conversation: this computer's address, how to connect and how to work with the minion, and the link to
-[Minion mode for AI agents](Minion-mode-for-agents), the full guide written for agents. The token is not in it:
-give it to the agent's configuration apart.
+its conversation: the address clients use, the minion's CA when it has its own, how to set up its computer once so
+that its client connects at every start, how to work with the minion, and the link to
+[Minion mode for AI agents](Minion-mode-for-agents), the full guide written for agents. The token is never in it:
+you set it yourself, from an access, as the variable `KELPY_MINION_TOKEN` of your user, and the agent's client reads
+it when it connects. If Kelpy's tools are in its session already, the agent skips the setup.
 
-The Web UI's console shows these lines with the address and token filled in.
+The Web UI's console shows these lines with the address filled in, and the token of the access chosen, hidden
+until shown.
 
-Claude Code:
-
-```sh
-claude mcp add --transport http kelpy-server https://server.example:7439/mcp --header "Authorization: Bearer <token>"
-```
-
-Start Claude Code with `NODE_EXTRA_CA_CERTS` pointing to the CA, or add the CA to the system's trusted
-certificates:
+Claude Code, its token read from `KELPY_MINION_TOKEN` (single quotes, so that the shell leaves the variable to
+Claude Code):
 
 ```sh
-NODE_EXTRA_CA_CERTS=~/minion-ca.pem claude
+claude mcp add --scope user --transport http kelpy-server https://server.example:7439/mcp --header 'Authorization: Bearer ${KELPY_MINION_TOKEN}'
 ```
+
+Claude Code trusts the CAs of the system: on Windows, add the minion's CA to your user's trusted roots once:
+
+```sh
+certutil -user -addstore Root kelpy-minion-ca.pem
+```
+
+or set `NODE_EXTRA_CA_CERTS` to the file, as a variable of your user. Claude Code reads its MCP servers when a
+conversation starts: start a new one, or restart it (in VS Code, all its windows) if a variable of your user changed,
+then check with `/mcp`.
 
 Codex, in `~/.codex/config.toml`, with the token in `KELPY_MINION_TOKEN` and the CA in `CODEX_CA_CERTIFICATE`:
 
