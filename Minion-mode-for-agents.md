@@ -103,6 +103,11 @@ does not have: tell your user, with the address you used.
 - **Full trust**: the administrator may give your client Full trust: your calls then run without asking, the
   riskiest included. Work as carefully as when each call is approved: say what you are about to change before you
   change it, and never ask for Full trust yourself.
+- **Through your MCP client**: call Kelpy's tools through your client's MCP connection. If they are not in your
+  session, ask your user to restart the client rather than calling the minion by hand. Should you have to call by
+  hand (curl, a script), give your client's own name in `clientInfo` with the version `by-hand`, such as
+  `{"name": "claude-code", "version": "by-hand"}`, never a name of your own. Your access from your address is one
+  client on the minion: your calls by hand show in the same conversation, marked as made by hand.
 - **Prefer Kelpy's own tools** to commands where one fits (`read_file`, `write_file`, `list_directory`,
   `service_status`, `manage_service`, `recent_logs`, `listening_ports`, `installed_packages`, `system_info`):
   Kelpy shows them better to the administrator, and can put back what they change.
@@ -128,6 +133,42 @@ for a call of this client, or it is too old* means the result is only in Kelpy's
 
 If you cancel a call within its first 20 seconds, it stops on the minion too. After them, only the administrator
 denies or stops it.
+
+## Uploading files
+
+To put a file on the computer, of any kind, binary included, never write its content in a call: you would have to
+write every byte as text. Send it to the minion over HTTP, then place it with `upload_file`:
+
+1. **Upload it** with a `PUT` to the minion's upload address: its MCP address with `/upload` in place of `/mcp`.
+   Send the token your MCP connection sends, read from its variable by the shell, never printed:
+
+   ```sh
+   curl --fail -T ./site.tar.gz -H "Authorization: Bearer $KELPY_MINION_TOKEN_WEB_01_7439" \
+     --cacert ~/kelpy-minion-ca.pem https://web-01:7439/upload
+   ```
+
+   `--cacert` only with the minion's own CA; on Windows add `--ssl-no-revoke`. The minion answers:
+
+   ```json
+   {"upload": "5f0c…", "size": 1048576, "sha256": "9b1e…", "expires_at": 1797000000}
+   ```
+
+2. **Place it** with `upload_file`: its `upload` id, the absolute `path` it goes to (its folder must exist) and a
+   `reason`. It is approved like `write_file`: an existing file is replaced whole, keeps its permissions (and, on
+   Linux, its owner), and is backed up first when it is at most 20 MiB; replacing one that may hold secrets, or a
+   larger one, which cannot be undone, always asks. The result says
+   where it went, its SHA-256, and where the old file was backed up.
+
+The upload is the same client as your MCP connection: the minion knows a client by its address and token, not by
+what it says it is. Send it from the computer your MCP client runs on, with the same token, or `upload_file` will not
+find it; another client never can. An upload by curl does not mark your calls as made by hand.
+
+Limits: at most 2 GiB a file (413 beyond; 507 when the minion's disk is full). An upload waits 1 hour, is used once,
+placed or not: to try again, upload the file again. One client has at most 16 uploads and 4 GiB waiting or under
+way (429 beyond); room is reserved for what a request announces before it is received, 2 GiB without
+`Content-Length` until it ends. Every client's together hold at most 8 GiB on the minion (507 beyond). Uploads go
+when your client is disconnected, its token renewed, or Minion mode stops, those still being sent too (403). Each upload is written to the minion's
+`logs/remote.log` with its size and SHA-256, never its content.
 
 ## Kelpy's memory of the computer
 

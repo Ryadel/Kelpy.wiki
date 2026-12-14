@@ -11,7 +11,8 @@ model decides what to do.
 kelpy --minion
 ```
 
-Or choose *Minion mode* in the Web UI menu, or press F7 in the terminal UI, and choose what new clients start with.
+Or, in the Web UI, *Minion* at the top of the page turns it on at once, as it was set the last time; *Minion mode…*
+in the menu opens the dialog that sets it up first, with what new clients start with. In the terminal UI, press F7.
 Kelpy then serves MCP over HTTPS on port 7439, or the one given with `--minion-port`. The start-up lines and the
 console (below) show the address clients use, the accesses with their tokens and the certificate's fingerprint.
 
@@ -37,8 +38,8 @@ page; the terminal UI keeps its background and shows violet on the band at the t
 
 - **Connect**: the address clients use, the accesses with their tokens, the pairing code, the certificate, and in
   the Web UI the lines for Claude Code and Codex and the instructions to paste into an AI agent's conversation.
-- **New clients start with**: their System access and Approval mode, for the clients that connect from now on, and
-  *Confirm each new client, whatever its access*.
+- **New clients start with**: their System access and Approval mode, for the clients that connect from now on,
+  *Confirm each new client, whatever its access* and *Full trust for every new client*.
 - **Clients**: those asking to connect, to allow or refuse, and those connected, each with its own System access
   and Approval mode, changed on its row, *Full trust* and *Disconnect*.
 - **Activity**: every call of every client as it happens, newest first, with its outcome and, under it, the
@@ -47,13 +48,13 @@ page; the terminal UI keeps its background and shows violet on the band at the t
 - An action waiting for approval shows above the activity as in a conversation: the client that asks, what the
   action would do and why. Approve or deny it there (Ctrl+Y or Ctrl+N in the terminal UI), or on the client.
 
-*Kelpy's own conversations*, at the bottom of the Web UI's console, shows the usual page; *Minion* at its top
-comes back. In the terminal UI, F7 goes from one to the other. Its keys in the console: Tab between the clients,
-the new clients and the accesses, the arrows to choose one, `a` and `p` to change the System access and the
-Approval mode, `d` to disconnect the client, `u` twice to give it Full trust and once to take it back; on an
-access, `n` twice for a new token, `x` twice to remove it and `f` to confirm its new clients or not, `o` for a new
-pairing code and `O` to void it; on the new clients, `f` confirms every new client or not; `t` turns Minion mode
-off; in a narrow terminal, `c` shows the connection details.
+*Kelpy's own conversations*, at the bottom of the Web UI's console, shows the usual page; *Minion* at its top comes
+back. In the terminal UI, F7 goes from one to the other. Its keys in the console: Tab between the clients, the new
+clients and the accesses, the arrows to choose one, `a` and `p` to change the System access and the Approval mode, `d`
+to disconnect the client, `u` twice to give it Full trust and once to take it back; on an access, `n` twice for a new
+token, `x` twice to remove it and `f` to confirm its new clients or not, `o` for a new pairing code and `O` to void it;
+on the new clients, `f` confirms every new client or not and `u` twice gives each new client Full trust (once takes it
+back); `t` turns Minion mode off; in a narrow terminal, `c` shows the connection details.
 
 ## The certificate
 
@@ -104,6 +105,13 @@ needed is removed alone.
 The token of the versions before 0.7.3 (`data/minion-token`) becomes the access *Default*, so the clients already
 set up keep connecting.
 
+A client is an address and an access: the same access from the same address is one client, with one conversation,
+whatever program it says it is. The name it gives, such as `claude-code/2.1.290`, shows on its row, the latest one.
+A call made by hand, with curl or a script rather than through the agent's MCP client, marks the row *BY HAND*.
+Several programs using one access from one address, such as Claude Code and Codex on one computer, or agents behind
+one SSH tunnel, are one client, and its row says so: give each an access of its own, or a pairing code, to keep them
+apart. Each change of name and the first call by hand are written to `logs/remote.log`.
+
 ## Pairing code
 
 For a client to connect now, without an access made for it: *New pairing code* in the console's *Connect* (`o` in
@@ -128,8 +136,8 @@ with*, or start Kelpy with `--minion-confirm-clients`. The access *Default*, car
 confirms each new client, as they did.
 
 A client to confirm waits until you allow it: in the terminal UI (Ctrl+Y allow, Ctrl+N deny) or in the Web UI.
-Kelpy shows the address, the name the client gives, such as `inspector-cli/2.17.0` for the MCP Inspector, and the
-access it came in by. These tell clients apart on the console: they prove nothing, the token does. A refused client
+Kelpy shows the address, the access it came in by and the name the client gives, such as `inspector-cli/2.17.0` for
+the MCP Inspector: the name only tells you what it says it is, the token proves who it is. A refused client
 stays refused until Minion mode stops. A client allowed or refused is written to `logs/remote.log`.
 
 `--minion-allow 192.0.2.7` lets clients from that address in without being confirmed, and `--minion-allow
@@ -144,19 +152,34 @@ starts again or its access's token is renewed, even from an address of `--minion
 included**: SSH, the firewall, the network, boot files, reboots, removing packages, deleting files, files that may
 hold secrets. Changes run even when its conversation is Read-only; never when it is None. Risky commands are
 recognised by their text, which is no guarantee: give it only to a client you watch, for work you would approve
-call after call anyway. Turning it on asks you to confirm (in the terminal UI, `u` twice).
+call after call anyway. Turning it on asks you to confirm (in the terminal UI, `u` twice); in the Web UI, *Don't ask
+me again* skips that warning from then on, in that browser.
 
-It belongs to that client only, for as long as it is connected: another client from the same address, or the same
-client after Minion mode starts again, does not have it. Its conversation's System access and Approval mode do not
-change: turned off, they decide again at once, for the calls already queued too. The row shows *FULL TRUST*; each
-call it let through is marked in the activity and in its conversation (*Ran under Full trust*), and turning it on or
-off is written to `logs/remote.log`.
+*Full trust for every new client*, in the dialog that turns Minion mode on and under *New clients start with* in the
+console (`u` twice there in the terminal UI), gives it to each client as it comes in. Off by default; once turned
+on, it stays on for the next starts until you turn it off, never from the command line. The clients already
+connected keep what they have; each one let in so is written to `logs/remote.log`.
+
+It belongs to that client only, for as long as it is connected: a client with another access, even from the same
+address, or the same client after Minion mode starts again, does not have it. Its conversation's System access and
+Approval mode do not change: turned off, they decide again at once, for the calls already queued too. The row shows
+*FULL TRUST*; each call it let through is marked in the activity and in its conversation (*Ran under Full trust*), and
+turning it on or off is written to `logs/remote.log`.
 
 ## What a client can do
 
-A client uses every tool Kelpy's model has, except plans. Its calls show in a conversation of its own, named
-*Minion:* followed by the client and its address, which starts in Read-only and Ask like a new conversation.
-Change its System access and Approval mode on its row in the console, or in its conversation as for any other
+A client uses every tool Kelpy's model has, except plans, and one of its own: `upload_file`, which places a file it
+uploaded, of any kind, binary included. It sends the file with a `PUT` to `/upload` on the minion's address, with its
+token, then calls `upload_file` with the upload's id and where the file goes: the call is approved like `write_file`,
+backs up the file it replaces and keeps its permissions (and, on Linux, its owner), or replaces nothing; replacing a
+file over 20 MiB, which is not backed up, always asks. Stopped while it copies, it replaces nothing; once the file
+starts taking its place, that ends first, and the action says how it went. Until it takes the file's place, the copy is
+readable by Kelpy's account only. *Restore* puts a backup back byte for byte, binary included. An upload is at most 2
+GiB, kept an hour, used once, and placed only by the client that sent it; room for it is reserved before it is received
+(at most 16 uploads and 4 GiB for one client, 8 GiB for every client together); each is written to `logs/remote.log`
+with its size and SHA-256. Kelpy's own model never gets this tool. A client's calls show in a conversation of its own,
+named *Minion:* followed by the
+client and its address, which starts in Read-only and Ask like a new conversation. Change its System access and Approval mode on its row in the console, or in its conversation as for any other
 (see [System access](System-access)).
 
 To have new clients start otherwise, start Kelpy with `--minion-access full` and `--minion-approval auto`, one or
