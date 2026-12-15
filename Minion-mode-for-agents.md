@@ -21,8 +21,8 @@ with tools like `run_command`, `read_file` and `await_call`), skip this section 
 
 Otherwise set up your user's computer, so that your client connects when it starts. Do not try to connect in the
 conversation you are in: a client reads its MCP servers when it starts. Ask your user which way: **permanently**,
-with an access of theirs (below), or **for now only**, with a pairing code (further below). Three things, from the
-administrator's instructions or Kelpy's console under *Connect*:
+with an access token of theirs (below), or **for now only**, with a pairing code (further below). Three things, from
+the administrator's instructions or Kelpy's console (*Connect* and *Access tokens*):
 
 1. **The minion's certificate**, unless the address is `http://` (an SSH tunnel) or the minion has a certificate
    from a public CA. The instructions carry the minion's CA, which is public. Without them, fetch it from the minion
@@ -40,7 +40,7 @@ administrator's instructions or Kelpy's console under *Connect*:
    file, as a variable of the user, not of one shell.
 2. **The address**, such as `https://server.example:7439/mcp`, or `http://localhost:5539/mcp` through an SSH tunnel
    your user opens.
-3. **The token** of an access, sent as `Authorization: Bearer <token>`. Your user sets it as a variable of their user
+3. **An access token**, sent as `Authorization: Bearer <token>`. Your user sets it as a variable of their user
    named after the address, such as `KELPY_MINION_TOKEN_SERVER_EXAMPLE_7439`, so that each minion, or each tunnel, has
    its own. You never see it: never ask for it, read it, print it or write it anywhere. Ask your user to set it, and
    wait.
